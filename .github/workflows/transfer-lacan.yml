@@ -1,0 +1,20 @@
+name: Conferir e reunir Lacan Descomplicado
+on:
+  push:
+    branches: [transfer-lacan-90dc0f0d]
+    paths: ['transfer/part0']
+permissions:
+  contents: write
+jobs:
+  reunir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          cat transfer/part{0..3} > "$RUNNER_TEMP/original.html"
+          echo "6ffb6e4565922355062fdbd4b8b8592f411d7c449fbbe573d9282d8a3279d5aa  $RUNNER_TEMP/original.html" | sha256sum -c -
+          jq -Rs '{content: ., encoding: "utf-8"}' "$RUNNER_TEMP/original.html" | gh api "repos/$GITHUB_REPOSITORY/git/blobs" --input - --jq .sha | grep -x 90dc0f0d85221d8fdf322286358c7d0e97173ef8
+        env:
+          GH_TOKEN: ${{ github.token }}
