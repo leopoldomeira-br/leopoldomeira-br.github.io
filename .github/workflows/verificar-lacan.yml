@@ -1,0 +1,37 @@
+name: Verificar atlas no Chrome
+on:
+  push:
+    branches: [verificar-lacan-dd5af118]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts playwright-core@1.51.1
+          node <<'JS'
+          (async()=>{
+          const b=await require('playwright-core').chromium.launch({channel:'chrome'});
+          const p=await b.newPage();
+          const dir='/lacan-descomplicado/';
+          const base='https://leopoldomeira.com.br';
+          try{
+          const res=await p.goto(base+dir,{timeout:45000});
+          const hash=require('crypto').createHash('sha256').update(await res.body()).digest('hex');
+          console.log('TEST live',res.status(),hash);
+          if(hash!=='6ffb6e4565922355062fdbd4b8b8592f411d7c449fbbe573d9282d8a3279d5aa')throw Error('hash');
+          }catch(e){console.log('TEST local',e.message);await p.goto('file://'+process.env.GITHUB_WORKSPACE+dir+'index.html')}
+          console.log('TEST imagens',await p.evaluate(async()=>{let n=0;for(let i of document.images){i.loading='eager';await i.decode();if(i.naturalWidth&&i.naturalHeight)n++}return n}));
+          await p.getByText('Mapa dos mapas',{exact:true}).click();
+          await p.locator('#p4 a').first().click({timeout:8000});
+          console.log('TEST mapa',p.url());
+          await p.locator('#nav details').first().locator('summary').click({timeout:5000});
+          await p.locator('#nav a').first().click({timeout:5000});
+          console.log('TEST capa',p.url());
+          await b.close()})()
+          JS
