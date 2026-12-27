@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>O Grafo do Desejo — estudo visual e teórico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bordo: #6B0F1A;
+    --bordo-escuro: #4a0a12;
+    --bordo-suave: #f6eeee;
+    --dourado: #c5a059;
+    --dourado-claro: #e9d9b6;
+    --papel: #fcf9f2;
+    --fundo: #f3eee4;
+    --tinta: #231f20;
+    --mut: #5c5354;
+    --note-size: 1.08rem;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--fundo);
+    color: var(--tinta);
+    font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+    font-size: 19px;
+    line-height: 1.62;
+    padding: 20px 14px 60px;
+  }
+
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .card {
+    background: var(--papel);
+    border: 3px solid var(--bordo);
+    outline: 1.5px solid var(--dourado);
+    outline-offset: -8px;
+    padding: 28px 28px 32px;
+    box-shadow: 0 12px 32px rgba(74, 10, 18, 0.14);
+    position: relative;
+  }
+
+  header.capa {
+    text-align: center;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.65);
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+  }
+
+  .kicker {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--bordo);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .kicker.sub-estudo { text-align: right; text-transform: none; letter-spacing: 0.12em; font-size: 0.8rem; font-weight: 500; margin: 8px 0 4px; }
+
+  h1.titulo {
+    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+    font-weight: 500;
+    color: var(--bordo);
+    line-height: 1.1;
+    letter-spacing: 0.03em;
+  }
+
+  .subtitulo {
+    font-style: italic;
+    font-size: clamp(1.02rem, 1.8vw, 1.25rem);
+    color: var(--mut);
+    margin-top: 6px;
+  }
+
+  nav.atalhos {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+
+  nav.atalhos a {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 7px 14px;
+    border: 1.5px solid var(--bordo);
+    border-radius: 3px;
+    color: var(--bordo);
+    background: var(--papel);
+    transition: all 0.2s ease;
+  }
+
+  nav.atalhos a.destaque,
+  nav.atalhos a:hover {
+    background: var(--bordo);
+    color: var(--dourado-claro);
+  }
+
+  .prancha {
+    position: relative;
+    background: radial-gradient(ellipse at center, #fffdf9 0%, #faf4e8 72%, #f1e6d2 100%);
+    border: 1.5px solid var(--dourado);
+    padding: 20px 14px;
+    margin: 12px 0 8px;
+    box-shadow: inset 0 0 28px rgba(197, 160, 89, 0.16);
+  }
+
+  .prancha svg {
+    width: 100%;
+    max-width: 860px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .legenda-prancha {
+    text-align: center;
+    font-size: 0.94rem;
+    font-style: italic;
+    color: var(--mut);
+    margin-top: 8px;
+  }
+
+  .linha-bordo {
+    fill: none;
+    stroke: var(--bordo);
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .linha-dourada {
+    fill: none;
+    stroke: var(--dourado);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .linha-tracejada {
+    fill: none;
+    stroke: rgba(107, 15, 26, 0.35);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 5;
+  }
+  .no-circulo {
+    fill: #fffdf9;
+    stroke: var(--bordo);
+    stroke-width: 2.2;
+  }
+  .no-dourado {
+    fill: #fffdf9;
+    stroke: var(--dourado);
+    stroke-width: 2.6;
+  }
+  .simbolo {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 20px;
+    font-weight: 600;
+    fill: var(--bordo);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .rotulo {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    fill: var(--bordo);
+  }
+  .subrotulo {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 11px;
+    fill: var(--mut);
+  }
+
+  .step-group {
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
+  .step-group.visible {
+    opacity: 1;
+  }
+
+  .banner-passo {
+    background: var(--bordo);
+    color: var(--dourado-claro);
+    text-align: center;
+    padding: 8px 14px;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    margin-bottom: 10px;
+  }
+
+  .nota-passo {
+    background: var(--bordo-suave);
+    border-left: 4px solid var(--bordo);
+    padding: 14px 18px;
+    margin-top: 12px;
+    font-size: var(--note-size);
+    line-height: 1.55;
+  }
+  .nota-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--bordo);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+
+  .controles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  button, select {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 7px 12px;
+    border: 1.5px solid var(--bordo);
+    border-radius: 3px;
+    background: var(--papel);
+    color: var(--bordo);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  button:hover:not(:disabled) {
+    background: var(--bordo);
+    color: #fff;
+  }
+  button.primario {
+    background: var(--bordo);
+    color: var(--dourado-claro);
+  }
+  button.ativo {
+    background: var(--dourado);
+    color: var(--bordo-escuro);
+  }
+  button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .pilulas {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .pilula {
+    min-width: 32px;
+    padding: 4px 8px;
+    font-size: 0.82rem;
+    border-radius: 14px;
+    border: 1px solid var(--dourado);
+    background: transparent;
+    color: var(--bordo);
+  }
+  .pilula.ativa {
+    background: var(--bordo);
+    color: var(--dourado-claro);
+    border-color: var(--bordo);
+  }
+
+  section.estudo h2 {
+    color: var(--bordo);
+    font-size: 1.7rem;
+    font-weight: 500;
+    border-bottom: 1.5px solid var(--dourado);
+    padding-bottom: 4px;
+    margin: 1.6em 0 0.7em;
+  }
+  section.estudo h2:first-of-type { margin-top: 0.4em; }
+  section.estudo h3 {
+    color: var(--bordo);
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 1.3em 0 0.4em;
+  }
+  section.estudo p {
+    margin: 0 0 0.9em;
+    text-align: justify;
+    hyphens: auto;
+  }
+  .simples {
+    background: var(--bordo-suave);
+    border-left: 4px solid var(--dourado);
+    padding: 12px 16px;
+    margin: 0.8em 0 1.4em;
+    font-size: 0.98rem;
+  }
+  .simples strong { color: var(--bordo); }
+
+  table.notacoes {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1em 0 1.4em;
+    font-size: 0.96rem;
+  }
+  table.notacoes th {
+    background: var(--bordo);
+    color: var(--dourado-claro);
+    text-align: left;
+    padding: 8px 10px;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  table.notacoes td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #e2d4d6;
+    vertical-align: top;
+  }
+  table.notacoes td:first-child {
+    font-weight: 600;
+    color: var(--bordo);
+    white-space: nowrap;
+  }
+
+  footer.assinatura {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--mut);
+    border-top: 1px solid rgba(197, 160, 89, 0.5);
+    padding-top: 14px;
+    margin-top: 24px;
+  }
+
+  @media (max-width: 640px) {
+    .card { padding: 18px 14px 22px; }
+    body { font-size: 17px; }
+    section.estudo p { text-align: left; }
+  }
+
+  #prancha-canonica header.capa{padding-bottom:8px;margin-bottom:10px}
+  #prancha-canonica h1.titulo{font-size:clamp(1.25rem,2.6vw,1.7rem)}
+  #prancha-canonica .kicker.sub-estudo{font-size:.68rem;margin:4px 0 2px}
+  #prancha-canonica nav.atalhos{flex-wrap:nowrap;margin-top:8px;gap:8px}
+  #prancha-canonica nav.atalhos a{font-size:.74rem;padding:5px 10px;white-space:nowrap}
+  #prancha-canonica .prancha{padding:16px 10px}
+  #referencias p{margin-bottom:1em}
+  @media print{#referencias,#simbolos,#construcao{page-break-before:always}}
+
+  .prancha{padding:34px 26px;border:3px solid var(--bordo);outline:1.5px solid var(--dourado);outline-offset:-12px;
+    box-shadow:0 0 0 7px var(--papel),0 0 0 9px var(--dourado),0 0 0 14px var(--bordo),0 14px 34px rgba(74,10,18,.22),inset 0 0 36px rgba(197,160,89,.22);
+    margin:22px 14px 18px;background:radial-gradient(ellipse at center,#fffdf9 0%,#faf4e8 72%,#f1e6d2 100%)}
+  .prancha::before,.prancha::after{content:"❖";position:absolute;color:var(--dourado);font-size:22px;line-height:1;background:var(--papel);padding:0 4px;top:-14px}
+  .prancha::before{left:50%;transform:translateX(-50%)}
+  .prancha::after{bottom:-14px;top:auto;left:50%;transform:translateX(-50%)}
+
+
+  .dl{display:flex;flex-direction:column;gap:10px;max-width:520px;margin:0 auto}
+  .dl hr{border:0;border-top:1px solid var(--dourado);margin:2px 0}
+  .dl a{display:block;text-align:center;text-decoration:none;font-family:'Segoe UI',Roboto,Arial,sans-serif;font-weight:600;font-size:.95rem;padding:11px 14px;border:1.5px solid var(--bordo);border-radius:3px;color:var(--bordo);background:var(--papel)}
+  .dl a:hover{background:var(--bordo);color:var(--dourado-claro)}
+  .dl a.tudo{background:var(--bordo);color:var(--dourado-claro)}
+  @media print{nav.atalhos,.controles{display:none}}
+
+  .ens p{margin:0 0 .9em}
+  .ens h1{color:var(--bordo);text-align:center;font-size:1.9rem;font-weight:500;line-height:1.25;margin:2.6em 0 .4em;padding-top:1em;border-top:1.5px solid var(--dourado)}
+  .ens h2{color:var(--bordo);text-align:center;font-size:1.4rem;font-weight:600;margin:1.9em 0 .8em}
+  .ens h3{color:var(--bordo);font-size:1.18rem;font-weight:600;font-style:italic;margin:1.6em 0 .6em}
+  .ens a{color:var(--bordo)} .ens sup a{text-decoration:none;font-weight:600}
+  .ens nav{background:var(--bordo-suave);border-left:4px solid var(--bordo);padding:14px 18px} .ens nav h2{margin:0 0 .5em}
+  .ens nav ul{list-style:none} .ens nav ul ul{padding-left:1.1em;font-size:.93em} .ens nav a{text-decoration:none} .ens nav li.b{margin-top:.55em} .ens nav li.b>a{font-weight:600}
+  .ens ul{padding-left:1.3em} .ens nav ul{padding-left:0} .ens nav ul ul{padding-left:1.1em}
+  .ens .subt,.ens .orn{text-align:center;color:var(--mut)} .ens .subt{font-style:italic} .ens .orn{letter-spacing:.4em;color:var(--bordo);margin:1.4em 0}
+  .ens .epigrafe{margin:1.2em 0 1.4em 22%;font-style:italic;color:var(--mut)}
+  .ens .neofito,.ens .onde{padding:12px 16px 4px;margin:1.6em 0;border-left:4px solid var(--dourado);background:var(--bordo-suave)} .ens .onde{background:#f1efe9;border-color:#a39a8c;font-size:.95em}
+  .ens .neofito strong,.ens .onde strong{color:var(--bordo)} .ens .onde ul{margin-bottom:.8em}
+  .ens .cnome{font-weight:600;color:var(--bordo);margin-top:1em} .ens .cnome p,.ens .cfrase p{margin:0} .ens .cfrase{font-style:italic;border-left:3px solid var(--dourado-claro);padding-left:.8em;margin:.2em 0 .5em .8em}
+  .ens .nota{font-size:.9em} .ens .nota p{margin:0 0 .5em}
+  .ens table{border-collapse:collapse;width:100%;font-size:.88em;margin:1em 0} .ens th,.ens td{border:1px solid #e2d4d6;padding:6px 7px;vertical-align:top;text-align:left} .ens th{background:var(--bordo);color:var(--dourado-claro)}
+  @media(max-width:640px){#prancha-canonica nav.atalhos{gap:5px} #prancha-canonica nav.atalhos a{font-size:.62rem;padding:5px 6px}}
+  .ens figure.des{margin:1.8em auto;text-align:center;max-width:820px;break-inside:avoid} .ens figure.des svg{width:100%;height:auto;display:block} .ens figcaption{font-size:.9em;color:var(--mut);margin-top:.6em;text-align:left} .ens figcaption strong{color:var(--bordo)} .ens .fonte{display:block;font-size:.92em;margin-top:.25em}
+  .ens .escr{margin:1.8em 0 .3em;color:var(--bordo);border-top:1px solid var(--dourado);padding-top:.8em} .ens .ref{padding-left:1.4em;text-indent:-1.4em}
+  @media(max-width:640px){.ens table{font-size:.74em;table-layout:fixed} .ens th,.ens td{padding:5px 4px;overflow-wrap:anywhere;hyphens:auto;line-height:1.4}}
+  @media print{#aprofundamento,.ens h1{page-break-before:always}}
+</style>
+</head>
+<body>
+
+<div class="container" id="topo">
+
+  <!-- 1. PRANCHA CANÔNICA DE ABERTURA -->
+  <article class="card" id="prancha-canonica">
+    <header class="capa">
+      <h1 class="titulo">O Grafo do Desejo</h1>
+      <div class="kicker sub-estudo">Estudo visual e teórico</div>
+      <nav class="atalhos">
+        <a href="#construcao" class="destaque">Construção ↓</a>
+        <a href="#teoria">Conceitos ↓</a>
+        <a href="#aprofundamento">Elaboração ↓</a>
+      </nav>
+    </header>
+
+    <div class="prancha">
+      <svg viewBox="20 40 740 860" xmlns="http://www.w3.org/2000/svg" aria-label="Grafo Completo do Desejo de Jacques Lacan (1960)"><defs><style>.lac{font-family:"Times New Roman",serif;fill:#231f20}.tri{fill:none;stroke:#6B0F1A;stroke-width:2}.seta{fill:#6B0F1A}</style><marker id="arrBordo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6B0F1A"/></marker><marker id="arrOuro" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#c5a059"/></marker></defs><path d="M 132 600 L 255 535 Q 387 478 520 535 L 640 592" class="linha-bordo" marker-end="url(#arrBordo)"/><polygon points="-9,-7 -9,7 9,0" class="seta" transform="translate(392 506)"/><polygon points="-9,7 9,7 0,-10" class="tri" transform="translate(128 606) rotate(-62)"/><text x="40" y="578" class="lac" font-size="17" text-anchor="start">Significante</text><text x="606" y="630" class="lac" font-size="17" text-anchor="start">Voz</text><path d="M 458 818 L 505 565" class="linha-bordo" marker-end="url(#arrBordo)"/><circle cx="520" cy="535" r="31" class="no-circulo"/><text x="520" y="535" class="simbolo" font-size="19">A</text><path d="M 508 498 Q 390 370 272 496" class="linha-bordo" marker-end="url(#arrBordo)"/><circle cx="255" cy="535" r="31" class="no-circulo"/><text x="255" y="535" class="simbolo" font-size="17"><tspan font-style="italic">s</tspan>(A)</text><path d="M 262 565 L 312 838" class="linha-bordo" marker-end="url(#arrBordo)"/><text x="312" y="872" class="lac" font-size="17" text-anchor="middle">I(A)</text><polygon points="-9,7 9,7 0,-10" class="tri" transform="translate(456 826) rotate(8)"/><text x="442" y="872" class="lac" font-size="17" text-anchor="start">$</text><text x="520" y="690" class="lac" font-size="17" text-anchor="start" font-style="italic">i(a)</text><text x="268" y="690" class="lac" font-size="17" text-anchor="end" font-style="italic">m</text><path d="M 476 722 Q 478 686 450 684 L 345 684 Q 303 684 298 645 L 276 572" class="linha-bordo" marker-end="url(#arrBordo)"/><path d="M 532 503 L 560 382" class="linha-bordo"/><text x="584" y="384" class="lac" font-size="17" text-anchor="start" font-style="italic">d</text><text x="160" y="384" class="lac" font-size="17" text-anchor="middle" font-style="italic">($◊a)</text><path d="M 560 382 L 574 290" class="linha-bordo"/><path d="M 556 380 L 262 380" class="linha-bordo"/><path d="M 250 502 L 222 292" class="linha-bordo" marker-end="url(#arrBordo)"/><path d="M 236 296 L 264 502" class="linha-bordo" marker-end="url(#arrBordo)"/><circle cx="570" cy="252" r="34" class="no-circulo"/><text x="570" y="252" class="simbolo" font-size="15">($◊D)</text><circle cx="215" cy="256" r="34" class="no-circulo"/><text x="215" y="256" class="simbolo" font-size="17">S(Ⱥ)</text><path d="M 249 236 Q 390 176 536 228" class="linha-bordo" marker-end="url(#arrBordo)"/><path d="M 548 218 Q 390 40 224 218" class="linha-bordo" marker-end="url(#arrBordo)"/><path d="M 126 342 L 186 292" class="linha-bordo"/><polygon points="-9,7 9,7 0,-10" class="tri" transform="translate(122 348) rotate(-40)"/><text x="58" y="318" class="lac" font-size="17" text-anchor="start">Gozo</text><path d="M 600 272 L 692 352" class="linha-bordo" marker-end="url(#arrBordo)"/><text x="618" y="384" class="lac" font-size="17" text-anchor="start">Castração</text></svg>
+    </div>
+  </article>
+
+  <!-- REFERÊNCIAS DO DESENHO -->
+  <article class="card estudo" id="referencias">
+    <header class="capa"><div class="kicker">Referências</div>
+      <h2 style="color:var(--bordo);font-weight:500;font-size:1.9rem;">O desenho e suas referências</h2></header>
+    <div class="legenda-prancha" style="text-align:left;font-style:normal;margin:0 0 18px">
+      <p style="margin:0 0 8px"><strong>Jacques Lacan: Grafo do Desejo</strong></p>
+      <p style="margin:0 0 8px"><strong>Andar inferior:</strong><br>Na partida, embaixo à direita, o sujeito barrado ($); na chegada, à esquerda, o ideal do eu, I(A). O eu ideal, i(a), fica na vertical direita, e o eu (m), na esquerda, com a seta imaginária correndo do eu ideal para o eu. Acima deles, o grande Outro (A), à direita, e o significado do Outro, s(A), à esquerda.</p>
+      <p style="margin:0 0 8px"><strong>Andar superior:</strong><br>O significante da falta no Outro, S(Ⱥ), à esquerda, e a pulsão, ($◊D), à direita, com o Gozo entrando e a Castração saindo. Logo abaixo, o desejo (d), à direita, e a fantasia, ($◊a), à esquerda.</p>
+    </div>
+    <p>Lacan não desenhou o grafo de uma só vez. Ele o foi construindo ao longo de anos de seminário, e a forma que está na página anterior é o ponto de chegada de um trabalho que começa antes do próprio desenho.</p>
+    <p>Os antecedentes estão nos primeiros seminários. No Seminário 1, o esquema óptico, com o espelho e o buquê invertido, já separa o eu ideal do ideal do eu, distinção que o grafo retoma em eu ideal, i(a), e ideal do eu, I(A). O esquema L, do Seminário 2, coloca o sujeito diante do Outro e do pequeno outro, e prepara a ideia de que o inconsciente se articula como cadeia de significantes.</p>
+    <p>O ponto de partida é o Seminário 5, <em>As formações do inconsciente</em> (1957-58). Sua primeira parte, "As estruturas freudianas do espírito", trata do chiste (<em>Witz</em>) em Freud, e é ali que o grafo começa a se formar. Lacan desenha um esquema em que o sujeito dirige uma mensagem ao Outro, e é o Outro que a autentica como chiste: a frase só vale como espirituosa se o Outro a recebe e a sanciona. Logo nas primeiras lições reaparece o ponto de basta. A imagem vem do ofício do estofador, o artesão que faz colchões e poltronas: de espaço em espaço, ele dá um ponto que atravessa o tecido e o enchimento, para que um não escorregue sobre o outro. Na fala acontece algo parecido. As palavras correm, o sentido fica solto, até que um ponto prende o significante ao significado. É o que faz a última palavra de uma frase: só quando ela chega entendemos o que as primeiras queriam dizer. A mensagem, o Outro e o ponto de basta estão, portanto, entre as peças mais antigas do grafo. Em maio de 1958, ainda no Seminário 5, o grafo já aparece com dois andares. No Seminário 6, <em>O desejo e sua interpretação</em> (1958-59), Lacan o retoma e desenvolve o andar superior, com a fantasia, a pergunta <em>Che vuoi?</em> e o significante do Outro barrado.</p>
+    <p>A versão que serve de referência a esta prancha é a de 1960, exposta em <em>Subversão do sujeito e dialética do desejo no inconsciente freudiano</em>, texto dos <em>Escritos</em> (PDF 412–418). Lacan o constrói ali em quatro etapas: a célula elementar, o grafo do andar inferior, o andar superior e o grafo completo. A construção em passos, logo adiante, percorre essa mesma ordem.</p>
+  </article>
+
+  <!-- SÍMBOLOS -->
+  <article class="card estudo" id="simbolos">
+    <header class="capa"><div class="kicker">Símbolos</div>
+      <h2 style="color:var(--bordo);font-weight:500;font-size:1.9rem;">Os símbolos do grafo</h2></header>
+    <p style="margin:0 0 16px"><strong style="color:var(--bordo)">Sujeito mítico da necessidade (Δ).</strong> É o vivente suposto antes da linguagem, ponto de partida do vetor no Grafo 1. Trata-se de uma hipótese lógica: só falamos dele depois que a linguagem já o alcançou. No Grafo 2, o sujeito barrado toma o seu lugar (PDF 413–414).</p>
+    <p style="margin:0 0 16px"><strong style="color:var(--bordo)">Sujeito barrado ($).</strong> É o sujeito do inconsciente, aquele que Freud nomeou e sobre o qual fundou a psicanálise. Não é o sujeito cartesiano, nem o da filosofia. A barra marca a divisão que a linguagem produz nele: fala sem saber o que diz nem que está falando (PDF 410).</p>
+    <p style="margin:0 0 16px"><strong style="color:var(--bordo)">Grande Outro (A).</strong> É o lugar do tesouro do significante: a linguagem que já existia antes de nós e de onde nos vêm as palavras. Não se confunde com um código, em que cada signo corresponderia a uma coisa. É do Outro que o sujeito recebe a própria mensagem (PDF 413).</p>
+    <p style="margin:0 0 16px"><strong style="color:var(--bordo)">Significado do Outro, s(A).</strong> É a pontuação em que a significação se fecha como produto acabado. A frase só decide o seu sentido no último termo, que age retroativamente sobre os anteriores (PDF 413).</p>
+    <p style="margin:0 0 16px"><strong style="color:var(--bordo)">Ideal do eu, I(A).</strong> É a identificação simbólica primeira. Forma-se a partir do traço unário, a marca que o sujeito recebe do significante e que o aliena. É o ponto de onde ele se sente aprovado ou julgado (PDF 414).</p>
+    <p style="margin:0 0 16px"><strong style="color:var(--bordo)">Eu ideal, i(a).</strong> É a imagem do próprio corpo, encontrada no espelho e no semelhante. É imaginária e antecipada: o sujeito se reconhece numa forma vinda de fora (PDF 414).</p>
+    <p style="margin:0 0 16px"><strong style="color:var(--bordo)">Eu, <em>moi</em> (m).</strong> É o eu da tópica freudiana, o <em>ego</em> da Standard Edition. Constitui-se a partir do eu ideal, como função de domínio e de rivalidade. Por sua natureza imaginária, mascara a própria duplicidade (PDF 414).</p>
+    <p style="margin:0 0 16px"><strong style="color:var(--bordo)">Eu do discurso, <em>je</em> ([Eu]).</strong> Não tem letra no grafo. É o pronome com que alguém toma a palavra, e a edição brasileira dos <em>Escritos</em> o escreve [Eu]. No enunciado, designa o sujeito da enunciação, mas não o significa (PDF 410). No Seminário 6, Lacan reserva ao andar superior o sujeito que assume o ato de falar, enquanto <em>je</em>.</p>
+    <p style="margin:0 0 16px"><strong style="color:var(--bordo)">Desejo (d).</strong> Esboça-se na margem em que a demanda se rasga da necessidade: é o que resta quando o pedido já foi feito e atendido. No grafo, sobe do grande Outro, porque o desejo do homem é o desejo do Outro (PDF 417).</p>
+    <p style="margin:0 0 16px"><strong style="color:var(--bordo)">Fantasia ($◊a).</strong> É o sujeito barrado em relação com o objeto <em>a</em>. É a cena inconsciente que dá suporte ao desejo e a partir da qual ele se regula (PDF 418).</p>
+    <p style="margin:0 0 16px"><strong style="color:var(--bordo)">Pulsão ($◊D).</strong> É o sujeito barrado em relação com a demanda (D). É o que advém da demanda quando o sujeito nela desvanece. Dela resta o corte, que se apoia nas bordas do corpo (PDF 418–419).</p>
+    <p style="margin:0 0 16px"><strong style="color:var(--bordo)">Significante da falta no Outro, S(Ⱥ).</strong> Não há Outro do Outro: nenhum significante, fora da linguagem, garante a verdade do que se diz. O Outro também é barrado, faltoso (PDF 416 e 419).</p>
+  </article>
+
+  <!-- 2. CONSTRUÇÃO INTERATIVA EM 20 PASSOS -->
+  <article class="card" id="construcao">
+    <header class="capa">
+      <div class="kicker">Passo a passo interativo</div>
+      <h2 style="color:var(--bordo);font-weight:500;font-size:1.9rem;">A construção em 20 passos</h2>
+      <p class="subtitulo">Clique em <em>Próximo Passo</em>, use o modo automático ou escolha qualquer número de 1 a 20</p>
+    </header>
+
+    <div class="banner-passo" id="bannerPasso">Início (0/20) — Quadro vazio pronto para a construção</div>
+
+    <div class="prancha">
+      <svg viewBox="20 40 740 860" xmlns="http://www.w3.org/2000/svg" id="svgAnimado"><defs><style>.lac{font-family:"Times New Roman",serif;fill:#231f20}.tri{fill:none;stroke:#6B0F1A;stroke-width:2}.seta{fill:#6B0F1A}</style><marker id="arrB2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6B0F1A"/></marker><marker id="arrO2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#c5a059"/></marker></defs><g id="st1" class="step-group"><path d="M 132 600 L 255 535 Q 387 478 520 535 L 640 592" class="linha-bordo" marker-end="url(#arrB2)"/><polygon points="-9,-7 -9,7 9,0" class="seta" transform="translate(392 506)"/><polygon points="-9,7 9,7 0,-10" class="tri" transform="translate(128 606) rotate(-62)"/><text x="40" y="578" class="lac" font-size="17" text-anchor="start">Significante</text><text x="606" y="630" class="lac" font-size="17" text-anchor="start">Voz</text></g><g id="st2" class="step-group"><g data-until="7"><polygon points="-9,7 9,7 0,-10" class="tri" transform="translate(456 826) rotate(8)"/><text x="442" y="872" class="lac" font-size="17" text-anchor="start">Δ</text></g></g><g id="st3" class="step-group"><path d="M 458 818 L 505 565" class="linha-bordo" marker-end="url(#arrB2)"/></g><g id="st4" class="step-group"><circle cx="520" cy="535" r="31" class="no-circulo"/><text x="520" y="535" class="simbolo" font-size="19">A</text></g><g id="st5" class="step-group"><path d="M 508 498 Q 390 370 272 496" class="linha-bordo" marker-end="url(#arrB2)"/></g><g id="st6" class="step-group"><circle cx="255" cy="535" r="31" class="no-circulo"/><text x="255" y="535" class="simbolo" font-size="17"><tspan font-style="italic">s</tspan>(A)</text></g><g id="st7" class="step-group"><path d="M 262 565 L 312 838" class="linha-bordo" marker-end="url(#arrB2)"/><g data-until="7"><text x="312" y="872" class="lac" font-size="17" text-anchor="middle">$</text></g></g><g id="st8" class="step-group"><text x="312" y="872" class="lac" font-size="17" text-anchor="middle">I(A)</text><polygon points="-9,7 9,7 0,-10" class="tri" transform="translate(456 826) rotate(8)"/><text x="442" y="872" class="lac" font-size="17" text-anchor="start">$</text></g><g id="st9" class="step-group"><text x="520" y="690" class="lac" font-size="17" text-anchor="start" font-style="italic">i(a)</text></g><g id="st10" class="step-group"><text x="268" y="690" class="lac" font-size="17" text-anchor="end" font-style="italic">m</text></g><g id="st11" class="step-group"><path d="M 476 722 Q 478 686 450 684 L 345 684 Q 303 684 298 645 L 276 572" class="linha-bordo" marker-end="url(#arrB2)"/></g><g id="st12" class="step-group"><path d="M 532 503 L 560 382" class="linha-bordo"/><text x="584" y="384" class="lac" font-size="17" text-anchor="start" font-style="italic">d</text></g><g id="st13" class="step-group"><g data-until="14"><path d="M 560 382 C 592 56, 218 56, 226 372" class="linha-bordo" marker-end="url(#arrB2)"/><text x="392" y="92" class="lac" font-size="17" text-anchor="middle">Che vuoi?</text></g></g><g id="st14" class="step-group"><text x="160" y="384" class="lac" font-size="17" text-anchor="middle" font-style="italic">($◊a)</text></g><g id="st15" class="step-group"><path d="M 560 382 L 574 290" class="linha-bordo"/><path d="M 556 380 L 262 380" class="linha-bordo"/><path d="M 250 502 L 222 292" class="linha-bordo" marker-end="url(#arrB2)"/><path d="M 236 296 L 264 502" class="linha-bordo" marker-end="url(#arrB2)"/></g><g id="st16" class="step-group"><circle cx="570" cy="252" r="34" class="no-circulo"/><text x="570" y="252" class="simbolo" font-size="15">($◊D)</text></g><g id="st17" class="step-group"><circle cx="215" cy="256" r="34" class="no-circulo"/><text x="215" y="256" class="simbolo" font-size="17">S(Ⱥ)</text></g><g id="st18" class="step-group"><path d="M 249 236 Q 390 176 536 228" class="linha-bordo" marker-end="url(#arrB2)"/></g><g id="st19" class="step-group"><path d="M 548 218 Q 390 40 224 218" class="linha-bordo" marker-end="url(#arrB2)"/></g><g id="st20" class="step-group"><path d="M 126 342 L 186 292" class="linha-bordo"/><polygon points="-9,7 9,7 0,-10" class="tri" transform="translate(122 348) rotate(-40)"/><text x="58" y="318" class="lac" font-size="17" text-anchor="start">Gozo</text><path d="M 600 272 L 692 352" class="linha-bordo" marker-end="url(#arrB2)"/><text x="618" y="384" class="lac" font-size="17" text-anchor="start">Castração</text></g></svg>
+    </div>
+
+    <div class="nota-passo">
+      <div class="nota-topo">
+        <span id="metaPasso">Roteiro interativo • Preparação</span>
+        <span id="statusVoz">Voz: pronta (opcional)</span>
+      </div>
+      <div id="textoPasso"><strong>Abertura:</strong> Clique em <em>Próximo Passo</em> ou em <em>Iniciar Automático</em> para ver cada linha, nó e torção do Grafo do Desejo nascer na ordem em que se articulam logicamente.</div>
+    </div>
+
+    <div class="controles">
+      <button class="primario" id="btnAuto">▶ Iniciar Automático</button>
+      <button id="btnVoz" class="ativo">🔊 Auto-Narrar: Ligado</button>
+      <button id="btnMenos">A-</button>
+      <button id="btnMais">A+</button>
+      <button id="btnAnt" disabled>← Anterior</button>
+      <button id="btnProx">Próximo Passo →</button>
+      <button id="btnReset">↺ Reiniciar</button>
+      <div class="pilulas" id="pilulas"></div>
+    </div>
+  </article>
+
+  <!-- 3. EIXO TEÓRICO ENXUTO: O LACAN DESCOMPLICADO -->
+  <section class="card estudo" id="teoria">
+    <header class="capa">
+      <div class="kicker">Conceitos</div>
+      <h2 style="color:var(--bordo);font-weight:500;font-size:2rem;border:none;margin:0;">Os conceitos do grafo</h2>
+      <p class="subtitulo">Sem desvios desnecessários: do Seminário 1 aos <em>Escritos</em> de 1960</p>
+    </header>
+
+    <h2>1. Seminário 1 (1953–1954): A imagem e a entrada do simbólico</h2>
+    <p>Logo no início do seu ensino, Lacan mostra que o ser humano não vê a si mesmo de forma direta. No famoso <strong>esquema óptico</strong>, a imagem que temos do próprio corpo depende de um espelho plano — e a inclinação desse espelho é decidida pela palavra e pelo olhar do Outro. É aí que começa a separação entre <em>ver-se numa imagem</em> e <em>falar de um lugar</em>.</p>
+    <div class="simples"><strong>Em palavras simples:</strong> antes de saber quem somos por dentro, nós nos reconhecemos na imagem que alguém nos devolve. É por isso que, no andar de baixo do grafo, a seta vai de <em>i(a)</em> (o eu ideal, a imagem do semelhante) até <em>m</em> (o eu). Convém não confundir o eu ideal, que é imaginário, com o ideal do eu, I(A), que é a identificação simbólica primeira.</div>
+
+    <h2>2. Seminário 5 (1957–1958): A piada, o código e o ponto de basta</h2>
+    <p>É aqui que o grafo começa a ser desenhado no quadro-negro, partindo de uma piada analisada por Freud: <em>familionário</em> (fusão de <em>familiar</em> e <em>milionário</em>). Lacan usa o chiste para mostrar duas coisas simples e decisivas: primeiro, uma frase só fecha o seu sentido no final, olhando para trás — é o <strong>ponto de basta</strong>; segundo, para que um dito valha como sentido ou piada, é preciso um terceiro lugar que o valide, o <strong>Outro (A)</strong>.</p>
+    <p>Também no Seminário 5 firma-se a tríade clínica que sustenta o grafo inteiro: <strong>necessidade</strong> (fome biológica), <strong>demanda</strong> (o pedido dirigido ao Outro, que sempre é também pedido de amor) e <strong>desejo</strong> (o resto que sobra e nunca se satisfaz por completo).</p>
+    <div class="simples"><strong>Em palavras simples:</strong> você só entende o começo de uma frase quando escuta o ponto final. E quando pede algo a alguém que ama, nunca pede só o objeto — pede sinal de presença. O que fica faltando entre o pedido e a resposta é o desejo.</div>
+
+    <h2>3. Seminário 6 (1958–1959): O desejo, o enigma e a fantasia</h2>
+    <p>Se no Seminário 5 o foco estava na fala e na demanda, no Seminário 6 Lacan desenvolve, no grafo, o seu <strong>andar superior</strong>. Quando o sujeito percebe que as respostas do Outro não bastam, surge a pergunta angustiante: <em>Che vuoi?</em> (“Que queres de mim?”).</p>
+    <p>Como ninguém aguenta viver diretamente diante desse vazio sem resposta, o sujeito constrói uma moldura inconsciente: a <strong>fantasia ($◊a)</strong>. É ela que regula e sustenta o desejo (<em>d</em>), impedindo que ele se perca ou se dissolva em angústia.</p>
+    <div class="simples"><strong>Em palavras simples:</strong> como nunca temos certeza absoluta do que os outros esperam de nós, inventamos um roteiro interno (“sou sempre quem salva”, “sou sempre deixado de lado”). Esse roteiro protege e, ao mesmo tempo, repete o mesmo sofrimento.</div>
+
+    <h2>4. Os <em>Escritos</em> (1960): O Grafo Completo</h2>
+    <p>No texto <em>Subversão do sujeito e dialética do desejo no inconsciente freudiano</em>, Lacan reúne tudo em uma única prancha. No andar inferior, o sujeito barrado ($) atravessa o Outro (A), fecha sentido em s(A) e se identifica em I(A). No andar superior, a demanda reduzida ao seu circuito corporal vira <strong>pulsão ($◊D)</strong>, e o ponto homólogo à mensagem revela a verdade última da clínica: <strong>S(Ⱥ)</strong> — não há resposta final no Outro.</p>
+    <div class="simples"><strong>Em palavras simples:</strong> o grafo não é uma escada para "evoluir", nem um teste escolar. Ele é um mapa que mostra ao mesmo tempo o que dizemos conscientemente (embaixo) e o que nos move sem sabermos (em cima).</div>
+
+    <h2>5. A falta: o sujeito barrado e o Outro barrado</h2>
+    <p>Entrar na linguagem tem um preço. O ser vivo que fala só pode pedir, dizer e reconhecer-se por meio de significantes, e os significantes vêm do grande Outro (A): a língua, as regras e a cultura que já existiam antes dele e que o recebem. Esse Outro corta o vivente. O que era necessidade precisa ser traduzido em demanda, em pedido dirigido a alguém, e algo da necessidade não atravessa a tradução. É esse corte que Lacan escreve com a barra sobre o S: o sujeito barrado ($), o sujeito do inconsciente, aquele que Freud nomeou e sobre o qual fundou a psicanálise. Não é o sujeito cartesiano, que se sabe transparente a si mesmo ao pensar, nem o sujeito da filosofia entendido como consciência de si.</p>
+    <p>Desse corte nasce uma falta. O desejo é o resto que sobra entre a necessidade e a demanda, e por isso nenhuma resposta e nenhum objeto o fecham por completo. Essa falta não é a carência de um objeto que bastaria encontrar; ela é efeito da própria divisão do sujeito pela linguagem, e por isso o desejo continua a se mover.</p>
+    <p>O sujeito supõe, porém, que o Outro tenha a resposta, que ele garanta o sentido do que se diz e do que se pede. É a pergunta <em>Che vuoi?</em>, “que quer você?”, plantada no círculo do Outro. Mas o Outro só responde com significantes, e um significante só tem sentido pelos demais significantes; não há um ponto fora da linguagem de onde o sentido possa ser garantido. Por isso Lacan afirma que não há Outro do Outro (PDF 416 e 419) e escreve S(Ⱥ), o significante da falta no Outro: o Outro também é barrado, faltoso, inconsistente.</p>
+    <p>As duas faltas se encontram. O Outro barra o sujeito e abre nele uma falta; mas, como o próprio Outro é barrado, essa falta não encontra onde ser preenchida. O sujeito não encontra no Outro a garantia que esperava. Diante desse vazio, a fantasia ($◊a) sustenta o desejo e a pulsão ($◊D) faz circular a demanda pelas bordas do corpo; e Lacan faz do gozo o lugar cuja falta torna o Outro inconsistente (PDF 420).</p>
+    <div class="simples"><strong>Em palavras simples:</strong> quem nos recebe no mundo, a linguagem e os outros, nos marca e nos divide, e ao mesmo tempo não tem a resposta final que esperávamos dele. Essa falta não é um defeito a corrigir: é o que mantém o desejo em movimento.</div>
+
+    <h2>6. Os dois “eus” de Lacan: <em>moi</em> e <em>je</em></h2>
+    <p>O português diz “eu” onde o francês separa duas palavras, <em>moi</em> e <em>je</em>. O <em>moi</em> é o eu da tópica freudiana, o <em>ego</em> da Standard Edition: imaginário, formado a partir do eu ideal, e com letra própria no grafo (m). O <em>je</em> é o eu do discurso, o pronome com que alguém toma a palavra. Não tem letra no grafo, e a edição brasileira dos <em>Escritos</em> o escreve [Eu], para distingui-lo do <em>moi</em>.</p>
+    <p>Lacan parte da linguística e chama o <em>je</em> de <em>shifter</em>: no enunciado, ele designa o sujeito da enunciação, mas não o significa (PDF 410). Esse é o <em>je</em> da gramática. Mas há um segundo sentido, e é o que mais importa ao grafo. Em 19 de novembro de 1958, no Seminário 6, Lacan define o andar superior como o do sujeito que assume o ato de falar enquanto <em>je</em>, e avisa que esse <em>je</em> não se reduz à palavra que aparece na frase. O <em>moi</em> fica no andar inferior, ligado à imagem; o <em>je</em> do inconsciente põe-se em questão no andar superior, diante do <em>Che vuoi?</em>.</p>
+    <p>O <em>Ich</em> de Freud reúne os dois “eus”. Em <em>Wo Es war, soll Ich werden</em>, Lacan o lê como <em>je</em>: o [Eu] que advém como sujeito, lá onde isso estava (PDF 410–411). É por aí que o <em>je</em> se liga ao sujeito barrado ($), que fala sem saber o que diz. O <em>moi</em> segue outro caminho: completa-se não como [Eu] do discurso, mas como metonímia de sua significação (PDF 415).</p>
+    <div class="simples"><strong>Em palavras simples:</strong> quando digo “eu sou assim”, o retrato que descrevo é o <em>moi</em>. O “eu” da frase é o <em>je</em> da gramática. E quando um lapso me escapa, aparece a pergunta: quem falou agora? Esse que falou sem que eu soubesse é o <em>je</em> de que trata a psicanálise.</div>
+    <p style="margin-top:1.6em"><a href="#aprofundamento" style="color:var(--bordo)">Continuar em “A elaboração do grafo do desejo” ↓</a></p>
+  </section>
+
+  <!-- 4. APROFUNDAMENTO TEÓRICO -->
+  <section class="card" id="aprofundamento">
+    <header class="capa">
+      <div class="kicker">Percurso</div>
+      <h2 style="color:var(--bordo);font-weight:500;font-size:2rem;margin:0;">A elaboração do grafo do desejo</h2>
+      <p class="subtitulo">Do Seminário 5 à “Subversão do sujeito e dialética do desejo no inconsciente freudiano”, nos <em>Escritos</em></p>
+    </header>
+    <div class="ens"><nav id="TOC"><h2 id="toc-title">Sumário</h2><ul><li class="b"><a href="#s1">Abertura</a></li><li class="b"><a href="#s2">Primeira parte. Seminário 5: o grafo nasce de uma piada</a><ul><li><a href="#s3">1. Onde está o estofador?</a></li><li><a href="#s4">2. Familionário</a></li><li><a href="#s5">3. O Outro também espera</a></li><li><a href="#s6">4. Três linhas de letras</a></li><li><a href="#s7">5. O segundo andar</a></li><li><a href="#s8">6. As setas e as duas linhas</a></li><li><a href="#s9">7. O losango, o quadrado e a linha do fundo</a></li></ul></li><li class="b"><a href="#s10">Segunda parte. Seminário 6: o desejo ganha um lugar</a><ul><li><a href="#s11">8. Três desenhos no mesmo quadro</a></li><li><a href="#s12">9. Sem recurso diante do desejo</a></li><li><a href="#s13">10. O <em>je</em> que assume falar</a></li><li><a href="#s14">11. Que queres?</a></li></ul></li><li class="b"><a href="#s15">Terceira parte. Os Escritos: a versão completa</a><ul><li><a href="#s16">12. A célula elementar</a></li><li><a href="#s17">13. O Outro que já não é o código</a></li><li><a href="#s18">14. A pergunta plantada no Outro</a></li><li><a href="#s19">15. Do gozo à castração</a></li></ul></li><li class="b"><a href="#s20">O que o desenho aprendeu</a></li><li class="b"><a href="#s21">Referências</a></li><li class="b"><a href="#s22">Notas</a></li></ul></nav>
+<h1 id="s1">Abertura</h1>
+<div class="subt"><p>O caminho que vai do estofador à castração</p></div>
+<p>O grafo do desejo costuma chegar até nós pronto: uma página dos <em>Escritos</em>, quatro etapas, um punhado de letras. Visto assim, parece um diagrama que Lacan já trazia no bolso. Não foi o que aconteceu.</p>
+<p>Ele levou três anos para chegar àquele desenho. Começou em novembro de 1957, com duas linhas que se cruzam e uma piada contada por Freud. Meses depois, o desenho ganhou um segundo andar. No ano seguinte, foi refeito em três tempos no quadro. Só em 1960 recebeu a forma que hoje reconhecemos.</p>
+<p>Esta parte segue esse caminho e nenhum outro: o Seminário 5, o Seminário 6 e a “Subversão do sujeito”, nos <em>Escritos</em>. Não é um resumo dos seminários. É a história de um desenho. Em cada ponto aparece a figura daquele momento, com as letras que Lacan usava então, mesmo quando depois ele as mudou.</p>
+<p>E ele mudou várias. O grande Outro (A) deixou de ser chamado de lugar do código. O eu (<em>m</em>) trocou de lado com a imagem do outro, <em>i(a)</em>. A linha de cima, que ligava o falo ao sujeito, passou a ir do gozo à castração. Cada mudança diz alguma coisa. É por elas que se percebe o que Lacan estava procurando.</p>
+<div class="neofito"><p><strong>Em palavras simples.</strong> Imagine que alguém lhe mostra a planta de uma casa pronta. Você vê os cômodos, mas não sabe por que a escada ficou ali. Se lhe mostrarem os rascunhos, um depois do outro, a escada passa a fazer sentido: ela apareceu porque faltava um andar. É isso que faremos aqui. Vamos olhar os rascunhos.</p></div>
+<p>Uma palavra sobre os desenhos. Todos foram refeitos em traço limpo a partir das páginas em que se encontram, conservando letras, posições e setas. A legenda diz de onde vem cada um. Os do Seminário 5 e do Seminário 6 chegaram até nós pelas mãos de quem assistia e anotava; os de 1960 são os que Lacan publicou.</p>
+<h1 id="s2">Primeira parte. Seminário 5: o grafo nasce de uma piada</h1>
+<div class="subt"><p>As formações do inconsciente, 1957–1958</p></div>
+<h2 id="s3">1. Onde está o estofador?</h2>
+<p>Lacan abre o ano com uma pergunta de aparência modesta. Se as palavras deslizam sobre os sentidos, e os sentidos deslizam sob as palavras, em que lugar uma coisa se prende à outra?<span id="r1"></span><sup><a href="#n1">1</a></sup></p>
+<p>Ele já tinha uma imagem para isso: o ponto de basta. O estofador, artesão que faz colchões e poltronas, dá de espaço em espaço um ponto que atravessa o tecido e o enchimento, para que um não escorregue sobre o outro. Agora quer saber onde fica o estofador. Tem de estar em alguma parte. O desenho nasce dessa procura.</p>
+<figure class="des" data-f="f1"><svg viewBox="43.059551308371795 -27.251597404254824 473.8809126420455 593.8897151942518" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema de 6 de novembro de 1957" font-family="'Times New Roman','Liberation Serif',serif"><defs><radialGradient id="gf1" cx="50%" cy="50%" r="72%"><stop offset="0" stop-color="#fffdf9"/><stop offset=".72" stop-color="#faf4e8"/><stop offset="1" stop-color="#f1e6d2"/></radialGradient><marker id="af1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#6B0F1A"/></marker></defs><rect x="43.06" y="-27.25" width="473.88" height="593.89" fill="#fffdf9" stroke="none" stroke-width="0.00"/><rect x="44.29" y="-26.02" width="471.42" height="591.43" fill="none" stroke="#6B0F1A" stroke-width="2.46"/><rect x="46.00" y="-24.31" width="468.00" height="588.01" fill="none" stroke="#c5a059" stroke-width="0.85"/><rect x="50.64" y="-19.67" width="458.72" height="578.73" fill="url(#gf1)" stroke="#6B0F1A" stroke-width="1.42"/><rect x="54.91" y="-15.40" width="450.19" height="570.20" fill="none" stroke="#c5a059" stroke-width="0.66"/><rect x="271.00" y="-26.87" width="18.01" height="11.75" fill="#fffdf9"/><rect x="-1.69" y="-1.69" width="3.38" height="3.38" fill="#c5a059" transform="translate(280.00 -23.93) rotate(45)"/><rect x="-1.69" y="-1.69" width="3.38" height="3.38" fill="#c5a059" transform="translate(280.00 -18.06) rotate(45)"/><rect x="-1.69" y="-1.69" width="3.38" height="3.38" fill="#c5a059" transform="translate(277.06 -21.00) rotate(45)"/><rect x="-1.69" y="-1.69" width="3.38" height="3.38" fill="#c5a059" transform="translate(282.94 -21.00) rotate(45)"/><rect x="271.00" y="554.51" width="18.01" height="11.75" fill="#fffdf9"/><rect x="-1.69" y="-1.69" width="3.38" height="3.38" fill="#c5a059" transform="translate(280.00 557.44) rotate(45)"/><rect x="-1.69" y="-1.69" width="3.38" height="3.38" fill="#c5a059" transform="translate(280.00 563.32) rotate(45)"/><rect x="-1.69" y="-1.69" width="3.38" height="3.38" fill="#c5a059" transform="translate(277.06 560.38) rotate(45)"/><rect x="-1.69" y="-1.69" width="3.38" height="3.38" fill="#c5a059" transform="translate(282.94 560.38) rotate(45)"/><path d="M 372 172 C 385 40 175 40 188 158" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af1)"/><path d="M 196 172 Q 280 142 360 170" fill="none" stroke="#6B0F1A" stroke-width="2"/><polygon points="-7,-6 -7,6 7,0" fill="#6B0F1A" transform="translate(281 156) rotate(0)"/><path d="M 190 184 L 208 300 L 210 430" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af1)"/><polygon points="-7,-6 -7,6 7,0" fill="#6B0F1A" transform="translate(199 245) rotate(82)"/><path d="M 350 430 L 350 300 L 368 186" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af1)"/><polygon points="-7,6 7,6 0,-8" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="1.8" transform="translate(350 436) rotate(0)"/><polygon points="-7,-6 -7,6 7,0" fill="#6B0F1A" transform="translate(359 243) rotate(-81)"/><path d="M 350 300 L 208 300" fill="none" stroke="#6B0F1A" stroke-width="2"/><polygon points="-7,-6 -7,6 7,0" fill="#6B0F1A" transform="translate(276 300) rotate(180)"/><path d="M 182 178 C 60 250 70 380 168 456" fill="none" stroke="#6B0F1A" stroke-width="2"/><path d="M 378 178 C 500 250 490 380 392 456" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af1)"/><polygon points="-7,6 7,6 0,-8" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="1.8" transform="translate(172 459) rotate(-52)"/><circle cx="188" cy="172" r="11" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><circle cx="372" cy="172" r="11" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><text x="156" y="166" text-anchor="middle" font-size="20" fill="#231f20" font-weight="600">γ</text><text x="406" y="166" text-anchor="middle" font-size="20" fill="#231f20" font-weight="600">A</text><text x="184" y="306" text-anchor="middle" font-size="20" fill="#231f20" font-weight="600">β′</text><text x="374" y="306" text-anchor="middle" font-size="20" fill="#231f20" font-weight="600">β</text><text x="192" y="440" text-anchor="middle" font-size="20" fill="#231f20">δ</text><text x="374" y="440" text-anchor="middle" font-size="20" fill="#231f20">δ′</text><text x="280" y="452" text-anchor="middle" font-size="20" fill="#231f20">Δ</text></svg><figcaption><strong>Desenho 1.</strong> O primeiro esquema, 6 de novembro de 1957. No alto, à esquerda, a mensagem (γ); à direita, o Outro (A), lugar do código. Embaixo, o objeto metonímico (β′) e o “eu” do discurso (β). <span class="fonte">Redesenhado a partir da transcrição inglesa do Seminário 5, PDF 3, que reproduz o resumo de J.-B. Pontalis no <em>Bulletin de Psychologie</em>, 1957–1958. O original inglês escreve O onde aqui se lê A.</span></figcaption></figure>
+<p>São duas linhas. A primeira é a cadeia significante, aberta a todos os efeitos da metáfora e da metonímia, até a menor unidade de som. É nela que um trocadilho pode acontecer. A segunda é o discurso corrente, feito de usos já fixados, onde quase tudo o que se diz já foi dito. Lacan o aproxima da fala vazia.<span id="r2"></span><sup><a href="#n2">2</a></sup></p>
+<p>As duas correm em sentidos opostos e se encontram duas vezes. O primeiro encontro é o do código, e o código está no Outro. O segundo é o da mensagem, e é ali que o sentido nasce.</p>
+<p>Por que em sentidos opostos? Porque uma frase só se entende no fim. Enquanto a última palavra não chega, a primeira fica suspensa, e é a última que, voltando, decide o que a primeira queria dizer.<span id="r3"></span><sup><a href="#n3">3</a></sup> O desenho põe esse retorno em linha. O sentido anda para trás.</p>
+<p>Existe ainda um atalho, mais abaixo, que vai do “eu” do discurso (β) ao objeto metonímico (β′) sem subir até o Outro. É o caminho do falatório: fala-se, algo circula, nada de novo se cria. Convém guardar esse atalho. No andar de baixo do grafo pronto, ele será o lugar da imagem e do eu.</p>
+<h2 id="s4">2. Familionário</h2>
+<p>O teste do desenho é uma história de Heine que Freud conta no livro sobre o chiste. Hirsch-Hyacinth, um pobre calista, gaba-se de ter sido recebido pelo riquíssimo Salomon Rothschild de modo inteiramente <em>familionário</em>.</p>
+<p>A palavra não existe. Nela se chocam “familiar” e “milionário”, e do choque sai uma verdade que nenhuma das duas diria sozinha: a familiaridade dos ricos tem o peso do dinheiro. Lacan acompanha a formação da palavra no esquema, passo a passo, até que as duas cadeias convergem no mesmo ponto, o da mensagem.<span id="r4"></span><sup><a href="#n4">4</a></sup></p>
+<p>O que faz disso uma mensagem, e não um tropeço? A mensagem está na diferença em relação ao código. Se “familionário” estivesse no dicionário, não diria nada. Mas a diferença não basta. É preciso que alguém a acolha.</p>
+<p>Esse alguém é o Outro. É ele que sanciona a palavra como espirituosa, o terceiro sem o qual, como Freud já havia notado, não há chiste.<span id="r5"></span><sup><a href="#n5">5</a></sup> O Outro ocupa então dois lugares ao mesmo tempo: guarda o código e reconhece aquilo que o código não previa.</p>
+<div class="neofito"><p><strong>Em palavras simples.</strong> Você conta uma piada e ninguém ri. As palavras eram as mesmas, o ritmo também. O que faltou? Faltou o riso do outro lado, que transforma a frase em piada. O primeiro desenho de Lacan mostra isso: o que eu digo só fica pronto quando volta do lugar do outro. Eu começo a frase, mas não sou eu quem a termina.</p></div>
+<h2 id="s5">3. O Outro também espera</h2>
+<p>Em 18 de dezembro, Lacan dá um passo que não recebeu desenho na transcrição, mas que prepara tudo o que vem depois. Se o Outro pode acolher a minha piada, é porque ele também é um sujeito, construído do mesmo modo. Atrás do primeiro esquema há um segundo, igual, e atrás dele outro ainda, sem fim marcado.<span id="r6"></span><sup><a href="#n6">6</a></sup></p>
+<p>Daí uma observação saborosa: para rir da minha piada, o Outro precisa ser da mesma paróquia. Não basta que entenda francês. É preciso que certas coisas estejam sabidas entre nós, sem que ninguém as diga.</p>
+<p>E daí uma consequência grave. A necessidade, para voltar ao sujeito, tem de fazer todo o circuito dos outros. No dia 8 de janeiro, Lacan dirá que o desejo, ao passar pela cadeia, encontra o Outro como tesouro do significante e sai dali refratado, como a luz ao entrar na água.<span id="r7"></span><sup><a href="#n7">7</a></sup> Ninguém recebe de volta exatamente o que pediu.</p>
+<p>É nesse contexto que ele situa o Nome-do-Pai: um significante que, dentro do Outro, sustenta a lei de todos os demais. O Outro não é um depósito de palavras. Há nele uma ordem, e essa ordem depende de um termo. A pergunta que o grafo levará dois anos para formular já está no ar: e se faltar um termo ao Outro?</p>
+<p class="escr"><strong>Como isso ficou nos Escritos</strong></p>
+<div class="cnome"><p>Ponto de basta</p></div><div class="cfrase"><p>“pelo qual o significante detém o deslizamento da significação” (PDF 413)</p></div>
+<div class="cnome"><p>Mensagem</p></div><div class="cfrase"><p>“é do Outro que o sujeito recebe a própria mensagem que emite” (PDF 413)</p></div>
+<h2 id="s6">4. Três linhas de letras</h2>
+<p>Em 26 de março de 1958, antes de qualquer segundo andar, surgem no quadro três linhas de letras. Lacan volta a elas em 16 de abril. São o esqueleto do grafo antes do grafo.</p>
+<figure class="des" data-f="f2"><svg viewBox="15.68695761940694 -0.3324172280051414 588.733720259233 228.130952314897" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="As três fórmulas do desejo, 26 de março de 1958" font-family="'Times New Roman','Liberation Serif',serif"><defs><radialGradient id="gf2" cx="50%" cy="50%" r="72%"><stop offset="0" stop-color="#fffdf9"/><stop offset=".72" stop-color="#faf4e8"/><stop offset="1" stop-color="#f1e6d2"/></radialGradient><marker id="af2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#6B0F1A"/></marker></defs><rect x="15.69" y="-0.33" width="588.73" height="228.13" fill="#fffdf9" stroke="none" stroke-width="0.00"/><rect x="16.64" y="0.62" width="586.84" height="226.23" fill="none" stroke="#6B0F1A" stroke-width="1.90"/><rect x="17.95" y="1.93" width="584.21" height="223.60" fill="none" stroke="#c5a059" stroke-width="0.66"/><rect x="21.53" y="5.51" width="577.05" height="216.45" fill="url(#gf2)" stroke="#6B0F1A" stroke-width="1.10"/><rect x="24.81" y="8.79" width="570.48" height="209.88" fill="none" stroke="#c5a059" stroke-width="0.51"/><rect x="303.12" y="-0.04" width="13.87" height="9.05" fill="#fffdf9"/><rect x="-1.30" y="-1.30" width="2.60" height="2.60" fill="#c5a059" transform="translate(310.05 2.22) rotate(45)"/><rect x="-1.30" y="-1.30" width="2.60" height="2.60" fill="#c5a059" transform="translate(310.05 6.75) rotate(45)"/><rect x="-1.30" y="-1.30" width="2.60" height="2.60" fill="#c5a059" transform="translate(307.79 4.49) rotate(45)"/><rect x="-1.30" y="-1.30" width="2.60" height="2.60" fill="#c5a059" transform="translate(312.32 4.49) rotate(45)"/><rect x="303.12" y="218.45" width="13.87" height="9.05" fill="#fffdf9"/><rect x="-1.30" y="-1.30" width="2.60" height="2.60" fill="#c5a059" transform="translate(310.05 220.72) rotate(45)"/><rect x="-1.30" y="-1.30" width="2.60" height="2.60" fill="#c5a059" transform="translate(310.05 225.24) rotate(45)"/><rect x="-1.30" y="-1.30" width="2.60" height="2.60" fill="#c5a059" transform="translate(307.79 222.98) rotate(45)"/><rect x="-1.30" y="-1.30" width="2.60" height="2.60" fill="#c5a059" transform="translate(312.32 222.98) rotate(45)"/><text x="70" y="67" text-anchor="middle" font-size="25" fill="#231f20"><tspan font-style="italic">d</tspan></text><text x="215" y="67" text-anchor="middle" font-size="25" fill="#231f20">$ ◊ <tspan font-style="italic">a</tspan></text><text x="405" y="67" text-anchor="middle" font-size="25" fill="#231f20"><tspan font-style="italic">i</tspan>(<tspan font-style="italic">a</tspan>)</text><text x="550" y="67" text-anchor="middle" font-size="25" fill="#231f20"><tspan font-style="italic">m</tspan></text><path d="M 100 60 L 150 60" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af2)"/><path d="M 282 54 L 340 54" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af2)"/><path d="M 340 66 L 282 66" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af2)"/><path d="M 520 60 L 465 60" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af2)"/><text x="70" y="122" text-anchor="middle" font-size="25" fill="#231f20">D</text><text x="215" y="122" text-anchor="middle" font-size="25" fill="#231f20">A ◊ <tspan font-style="italic">d</tspan></text><text x="405" y="122" text-anchor="middle" font-size="25" fill="#231f20"><tspan font-style="italic">s</tspan>(A)</text><text x="550" y="122" text-anchor="middle" font-size="25" fill="#231f20">I</text><path d="M 100 115 L 150 115" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af2)"/><path d="M 282 109 L 340 109" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af2)"/><path d="M 340 121 L 282 121" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af2)"/><path d="M 520 115 L 465 115" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af2)"/><text x="70" y="177" text-anchor="middle" font-size="25" fill="#231f20">Δ</text><text x="215" y="177" text-anchor="middle" font-size="25" fill="#231f20">$ ◊ D</text><text x="405" y="177" text-anchor="middle" font-size="25" fill="#231f20">S(Ⱥ)</text><text x="550" y="177" text-anchor="middle" font-size="25" fill="#231f20">Φ</text><path d="M 100 170 L 150 170" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af2)"/><path d="M 282 164 L 340 164" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af2)"/><path d="M 340 176 L 282 176" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af2)"/><path d="M 520 170 L 465 170" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af2)"/></svg><figcaption><strong>Desenho 2.</strong> As três fórmulas. Primeira linha: desejo, fantasia, imagem do outro, eu. Segunda: demanda, o Outro em relação com o desejo, significado do Outro, ideal do eu. Terceira: o ponto de partida do sujeito (Δ), o sujeito em relação com a demanda, o significante do Outro barrado, o falo (Φ). <span class="fonte">Redesenhado a partir da transcrição inglesa do Seminário 5, 26 de março de 1958, PDF 222 (as duas primeiras linhas) e 229–233 (a terceira), repetidas em 16 de abril, PDF 247.</span></figcaption></figure>
+<p>A primeira linha reúne o desejo (<em>d</em>) e o eu (<em>m</em>). Entre eles, frente a frente, o sujeito barrado em relação com o pequeno outro ($ ◊ <em>a</em>) e a imagem desse outro, <em>i(a)</em>. É a linha da identificação narcísica. As setas partem das duas pontas e se detêm no meio: por nenhum dos lados se chega ao fim.<span id="r8"></span><sup><a href="#n8">8</a></sup></p>
+<p>A segunda linha é a da palavra. A demanda (D) dirige-se ao Outro e volta como significado do Outro, <em>s</em>(A). Do lado oposto está o ideal do eu (I). Foi essa linha, diz ele, que o chiste ensinou a ler no começo do ano.</p>
+<p>A terceira é a mais difícil, e Lacan não esconde isso da plateia. Nela o falo aparece como significante: não o órgão, nem a imagem, nem uma fantasia. Em 7 de maio ele será categórico nesse ponto.<span id="r9"></span><sup><a href="#n9">9</a></sup> É por esse significante que algo muda no próprio Outro, e é por isso que ali o Outro aparece barrado (Ⱥ). Ele não é só o lugar da palavra. Também está preso à dialética do desejo.<span id="r10"></span><sup><a href="#n10">10</a></sup></p>
+<p>Repare no que ainda não existe. Não há andares, não há curvas, não há <em>Che vuoi?</em>. Mas quase todas as letras do grafo completo já estão na lousa, em março de 1958. Falta-lhes um espaço em que possam se encontrar.</p>
+<div class="neofito"><p><strong>Em palavras simples.</strong> Pense em três frases que alguém poderia dizer. “Quero ser como ele.” “Dá-me isso.” “O que sou eu para você?” A primeira vive de imagem. A segunda é um pedido, feito com palavras. A terceira já não pede coisa alguma: pergunta pelo lugar que se ocupa no desejo do outro. As três linhas de Lacan separam o que na vida vem tudo junto.</p></div>
+<h2 id="s7">5. O segundo andar</h2>
+<p>Em 23 de abril, Lacan liga as três linhas num único esquema. A relação do sujeito com o significante é dobrada: há agora duas cadeias. Na de baixo, a da demanda, a resposta da mãe faz a lei sozinha, e a criança fica entregue ao arbítrio dela. A de cima assinala que outra coisa intervém, para além da mãe.<span id="r11"></span><sup><a href="#n11">11</a></sup></p>
+<p>É ali que ele localiza a <em>Spaltung</em>, a divisão, essa abertura que nunca se fecha entre o que se pede e o que se deseja. O segundo andar não é um enfeite. Ele existe porque a demanda deixa um resto.</p>
+<p>Em 14 de maio o desenho está de pé. No dia 21 aparece de novo, mais nítido.</p>
+<figure class="des" data-f="f3"><svg viewBox="37.80854034423828 -3.0792476604511307 449.0330352783203 562.7491935630898" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="O grafo em dois andares, maio de 1958" font-family="'Times New Roman','Liberation Serif',serif"><defs><radialGradient id="gf3" cx="50%" cy="50%" r="72%"><stop offset="0" stop-color="#fffdf9"/><stop offset=".72" stop-color="#faf4e8"/><stop offset="1" stop-color="#f1e6d2"/></radialGradient><marker id="af3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#6B0F1A"/></marker></defs><rect x="37.81" y="-3.08" width="449.03" height="562.75" fill="#fffdf9" stroke="none" stroke-width="0.00"/><rect x="38.98" y="-1.91" width="446.70" height="560.41" fill="none" stroke="#6B0F1A" stroke-width="2.33"/><rect x="40.59" y="-0.30" width="443.47" height="557.18" fill="none" stroke="#c5a059" stroke-width="0.81"/><rect x="44.99" y="4.11" width="434.66" height="548.38" fill="url(#gf3)" stroke="#6B0F1A" stroke-width="1.35"/><rect x="49.03" y="8.15" width="426.58" height="540.30" fill="none" stroke="#c5a059" stroke-width="0.63"/><rect x="253.79" y="-2.72" width="17.06" height="11.14" fill="#fffdf9"/><rect x="-1.60" y="-1.60" width="3.20" height="3.20" fill="#c5a059" transform="translate(262.33 0.06) rotate(45)"/><rect x="-1.60" y="-1.60" width="3.20" height="3.20" fill="#c5a059" transform="translate(262.33 5.63) rotate(45)"/><rect x="-1.60" y="-1.60" width="3.20" height="3.20" fill="#c5a059" transform="translate(259.54 2.85) rotate(45)"/><rect x="-1.60" y="-1.60" width="3.20" height="3.20" fill="#c5a059" transform="translate(265.11 2.85) rotate(45)"/><rect x="253.79" y="548.17" width="17.06" height="11.14" fill="#fffdf9"/><rect x="-1.60" y="-1.60" width="3.20" height="3.20" fill="#c5a059" transform="translate(262.33 550.96) rotate(45)"/><rect x="-1.60" y="-1.60" width="3.20" height="3.20" fill="#c5a059" transform="translate(262.33 556.53) rotate(45)"/><rect x="-1.60" y="-1.60" width="3.20" height="3.20" fill="#c5a059" transform="translate(259.54 553.74) rotate(45)"/><rect x="-1.60" y="-1.60" width="3.20" height="3.20" fill="#c5a059" transform="translate(265.11 553.74) rotate(45)"/><path d="M 372 440 C 372 380 372 330 372 288 C 372 230 366 180 352 150 C 325 40 215 40 196 156 C 182 220 176 260 176 300 C 176 350 178 400 184 446" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af3)"/><polygon points="-7,6 7,6 0,-8" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="1.8" transform="translate(372 450) rotate(0)"/><path d="M 112 196 Q 270 118 430 190" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af3)"/><polygon points="-7,6 7,6 0,-8" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="1.8" transform="translate(107 199) rotate(-62)"/><path d="M 100 342 Q 270 262 440 338" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af3)"/><polygon points="-7,6 7,6 0,-8" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="1.8" transform="translate(95 345) rotate(-62)"/><path d="M 368 228 L 184 228" fill="none" stroke="#6B0F1A" stroke-width="2"/><path d="M 372 382 L 180 382" fill="none" stroke="#6B0F1A" stroke-width="2"/><circle cx="192" cy="166" r="7" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><circle cx="356" cy="160" r="7" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><circle cx="176" cy="310" r="7" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><circle cx="372" cy="308" r="7" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><text x="168" y="146" text-anchor="end" font-size="20" fill="#231f20">S(Ⱥ)</text><text x="384" y="146" text-anchor="start" font-size="20" fill="#231f20">$ ◊ D</text><text x="166" y="234" text-anchor="end" font-size="20" fill="#231f20">$ ◊ <tspan font-style="italic">a</tspan></text><text x="388" y="234" text-anchor="start" font-size="20" fill="#231f20" font-style="italic">d</text><text x="152" y="298" text-anchor="end" font-size="20" fill="#231f20"><tspan font-style="italic">s</tspan>(A)</text><text x="392" y="298" text-anchor="start" font-size="20" fill="#231f20">A</text><text x="162" y="390" text-anchor="end" font-size="20" fill="#231f20"><tspan font-style="italic">i</tspan>(<tspan font-style="italic">a</tspan>)</text><text x="390" y="390" text-anchor="start" font-size="20" fill="#231f20" font-style="italic">m</text><text x="372" y="484" text-anchor="middle" font-size="20" fill="#231f20">Δ</text></svg><figcaption><strong>Desenho 3.</strong> O grafo em dois andares, maio de 1958. À esquerda, de cima para baixo: S(Ⱥ), fantasia, significado do Outro, imagem do outro. À direita: $ ◊ D, desejo, Outro, eu. <span class="fonte">Redesenhado a partir das estenotipias francesas do Seminário 5 (École lacanienne de psychanalyse), 21 de maio de 1958, PDF 10; o mesmo desenho está na sessão de 14 de maio, PDF 14.</span></figcaption></figure>
+<p>Convém parar diante dele, porque desfaz um equívoco comum. O andar superior não é uma invenção do Seminário 6. Está inteiro aqui, na primavera de 1958, com quase todas as letras nos lugares em que ficarão.</p>
+<p>O sujeito parte de baixo, à direita, e sobe. No grande Outro (A) encontra o código, que acolhe a demanda. Dali vai à esquerda, onde se produz o significado do Outro, <em>s</em>(A). Se tudo parasse nesse ponto, teríamos alguém que pede e recebe um sentido. Lacan diz que isso não basta para fazer um sujeito. Ele precisa de mais pontos de apoio; talvez quatro.<span id="r12"></span><sup><a href="#n12">12</a></sup></p>
+<p>É no além da demanda que o desejo sexual vem se alojar. E Lacan vê nisso uma coincidência entre dois fatos de ordem diferente: a sexualidade procura um lugar, e a linguagem, por sua própria estrutura, deixa um lugar vago.</p>
+<p>Uma semana depois, ele explica a linha do meio. A fantasia ($ ◊ <em>a</em>) está para o desejo como a imagem do outro está para o eu. Os dois níveis se espelham. A diferença é que a fantasia não é uma imagem solta: é o imaginário tomado num certo uso do significante, uma cena em que o sujeito está implicado.<span id="r13"></span><sup><a href="#n13">13</a></sup></p>
+<div class="neofito"><p><strong>Em palavras simples.</strong> Uma criança pede água à noite. Recebe a água e chama de novo. Agora é o cobertor. Depois, a luz do corredor. Cada pedido foi atendido, e ainda assim algo ficou de fora, porque não era de água que se tratava. O primeiro andar do grafo é o copo d’água. O segundo é aquilo que continua chamando depois que o copo foi entregue.</p></div>
+<h2 id="s8">6. As setas e as duas linhas</h2>
+<p>Em 4 de junho, o desenho ganha movimento. Duas setas aparecem nas linhas transversais: do desejo (<em>d</em>) à fantasia, e do eu (<em>m</em>) à imagem do outro.</p>
+<figure class="des" data-f="f4"><svg viewBox="37.80854034423828 -3.0792476604511307 449.0330352783203 562.7491935630898" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="O grafo com as setas, 4 de junho de 1958" font-family="'Times New Roman','Liberation Serif',serif"><defs><radialGradient id="gf4" cx="50%" cy="50%" r="72%"><stop offset="0" stop-color="#fffdf9"/><stop offset=".72" stop-color="#faf4e8"/><stop offset="1" stop-color="#f1e6d2"/></radialGradient><marker id="af4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#6B0F1A"/></marker></defs><rect x="37.81" y="-3.08" width="449.03" height="562.75" fill="#fffdf9" stroke="none" stroke-width="0.00"/><rect x="38.98" y="-1.91" width="446.70" height="560.41" fill="none" stroke="#6B0F1A" stroke-width="2.33"/><rect x="40.59" y="-0.30" width="443.47" height="557.18" fill="none" stroke="#c5a059" stroke-width="0.81"/><rect x="44.99" y="4.11" width="434.66" height="548.38" fill="url(#gf4)" stroke="#6B0F1A" stroke-width="1.35"/><rect x="49.03" y="8.15" width="426.58" height="540.30" fill="none" stroke="#c5a059" stroke-width="0.63"/><rect x="253.79" y="-2.72" width="17.06" height="11.14" fill="#fffdf9"/><rect x="-1.60" y="-1.60" width="3.20" height="3.20" fill="#c5a059" transform="translate(262.33 0.06) rotate(45)"/><rect x="-1.60" y="-1.60" width="3.20" height="3.20" fill="#c5a059" transform="translate(262.33 5.63) rotate(45)"/><rect x="-1.60" y="-1.60" width="3.20" height="3.20" fill="#c5a059" transform="translate(259.54 2.85) rotate(45)"/><rect x="-1.60" y="-1.60" width="3.20" height="3.20" fill="#c5a059" transform="translate(265.11 2.85) rotate(45)"/><rect x="253.79" y="548.17" width="17.06" height="11.14" fill="#fffdf9"/><rect x="-1.60" y="-1.60" width="3.20" height="3.20" fill="#c5a059" transform="translate(262.33 550.96) rotate(45)"/><rect x="-1.60" y="-1.60" width="3.20" height="3.20" fill="#c5a059" transform="translate(262.33 556.53) rotate(45)"/><rect x="-1.60" y="-1.60" width="3.20" height="3.20" fill="#c5a059" transform="translate(259.54 553.74) rotate(45)"/><rect x="-1.60" y="-1.60" width="3.20" height="3.20" fill="#c5a059" transform="translate(265.11 553.74) rotate(45)"/><path d="M 372 440 C 372 380 372 330 372 288 C 372 230 366 180 352 150 C 325 40 215 40 196 156 C 182 220 176 260 176 300 C 176 350 178 400 184 446" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af4)"/><polygon points="-7,6 7,6 0,-8" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="1.8" transform="translate(372 450) rotate(0)"/><path d="M 112 196 Q 270 118 430 190" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af4)"/><polygon points="-7,6 7,6 0,-8" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="1.8" transform="translate(107 199) rotate(-62)"/><path d="M 100 342 Q 270 262 440 338" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af4)"/><polygon points="-7,6 7,6 0,-8" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="1.8" transform="translate(95 345) rotate(-62)"/><path d="M 368 228 L 184 228" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af4)"/><path d="M 372 382 L 180 382" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af4)"/><circle cx="192" cy="166" r="7" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><circle cx="356" cy="160" r="7" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><circle cx="176" cy="310" r="7" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><circle cx="372" cy="308" r="7" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><text x="168" y="146" text-anchor="end" font-size="20" fill="#231f20">S(Ⱥ)</text><text x="384" y="146" text-anchor="start" font-size="20" fill="#231f20">$ ◊ D</text><text x="166" y="234" text-anchor="end" font-size="20" fill="#231f20">$ ◊ <tspan font-style="italic">a</tspan></text><text x="388" y="234" text-anchor="start" font-size="20" fill="#231f20" font-style="italic">d</text><text x="152" y="298" text-anchor="end" font-size="20" fill="#231f20"><tspan font-style="italic">s</tspan>(A)</text><text x="392" y="298" text-anchor="start" font-size="20" fill="#231f20">A</text><text x="162" y="390" text-anchor="end" font-size="20" fill="#231f20"><tspan font-style="italic">i</tspan>(<tspan font-style="italic">a</tspan>)</text><text x="390" y="390" text-anchor="start" font-size="20" fill="#231f20" font-style="italic">m</text><text x="372" y="484" text-anchor="middle" font-size="20" fill="#231f20">Δ</text></svg><figcaption><strong>Desenho 4.</strong> O mesmo grafo, com as setas transversais, 4 de junho de 1958. <span class="fonte">Redesenhado a partir da estenotipia francesa do Seminário 5, 4 de junho de 1958, PDF 1.</span></figcaption></figure>
+<p>As setas dizem onde cada termo procura sustento. O eu se escora na imagem do semelhante. O desejo se escora na fantasia. Em 1960, essa homologia virará uma frase dos <em>Escritos</em>.</p>
+<p>Nessa mesma sessão, Lacan dá um conselho a quem lê o grafo. O desenho é topológico: pode-se amassar o papel que as relações continuam as mesmas. O que conta não é a distância entre as letras, nem que uma esteja mais alta, mas por onde se passa para ir de uma a outra.<span id="r14"></span><sup><a href="#n14">14</a></sup></p>
+<p>Os dois andares recebem então nomes mais claros. O de baixo é a demanda de que uma necessidade seja satisfeita. O de cima é a demanda de amor, que não pede isto nem aquilo: pede a presença de quem pode responder. A mãe, símbolo ela mesma, presente sobre um fundo de ausência, é amada por poder faltar.</p>
+<p>A distinção tem peso clínico. Na linha de baixo opera a sugestão: o paciente aceita o que ouve porque nos quer bem. A transferência, para Lacan, não se reduz a isso, e só se deixa analisar se não for usada como força de convencimento. Entre as duas linhas, mantendo-as separadas, está o desejo.<span id="r15"></span><sup><a href="#n15">15</a></sup></p>
+<h2 id="s9">7. O losango, o quadrado e a linha do fundo</h2>
+<p>A sessão de 11 de junho é uma das mais densas do ano. Lacan começa por explicar o pequeno losango (◊), que vinha usando sem grande cerimônia.</p>
+<figure class="des" data-f="f5"><svg viewBox="57.53160858154297 7.37939453125 501.4819030761719 245.5518341064453" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="O losango e o quadrado, 11 de junho de 1958" font-family="'Times New Roman','Liberation Serif',serif"><defs><radialGradient id="gf5" cx="50%" cy="50%" r="72%"><stop offset="0" stop-color="#fffdf9"/><stop offset=".72" stop-color="#faf4e8"/><stop offset="1" stop-color="#f1e6d2"/></radialGradient><marker id="af5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#6B0F1A"/></marker></defs><rect x="57.53" y="7.38" width="501.48" height="245.55" fill="#fffdf9" stroke="none" stroke-width="0.00"/><rect x="58.34" y="8.19" width="499.87" height="243.94" fill="none" stroke="#6B0F1A" stroke-width="1.62"/><rect x="59.46" y="9.31" width="497.63" height="241.70" fill="none" stroke="#c5a059" stroke-width="0.56"/><rect x="62.51" y="12.35" width="491.53" height="235.60" fill="url(#gf5)" stroke="#6B0F1A" stroke-width="0.93"/><rect x="65.30" y="15.15" width="485.94" height="230.01" fill="none" stroke="#c5a059" stroke-width="0.44"/><rect x="302.37" y="7.63" width="11.81" height="7.71" fill="#fffdf9"/><rect x="-1.11" y="-1.11" width="2.22" height="2.22" fill="#c5a059" transform="translate(308.27 9.56) rotate(45)"/><rect x="-1.11" y="-1.11" width="2.22" height="2.22" fill="#c5a059" transform="translate(308.27 13.41) rotate(45)"/><rect x="-1.11" y="-1.11" width="2.22" height="2.22" fill="#c5a059" transform="translate(306.34 11.48) rotate(45)"/><rect x="-1.11" y="-1.11" width="2.22" height="2.22" fill="#c5a059" transform="translate(310.20 11.48) rotate(45)"/><rect x="302.37" y="244.97" width="11.81" height="7.71" fill="#fffdf9"/><rect x="-1.11" y="-1.11" width="2.22" height="2.22" fill="#c5a059" transform="translate(308.27 246.90) rotate(45)"/><rect x="-1.11" y="-1.11" width="2.22" height="2.22" fill="#c5a059" transform="translate(308.27 250.75) rotate(45)"/><rect x="-1.11" y="-1.11" width="2.22" height="2.22" fill="#c5a059" transform="translate(306.34 248.83) rotate(45)"/><rect x="-1.11" y="-1.11" width="2.22" height="2.22" fill="#c5a059" transform="translate(310.20 248.83) rotate(45)"/><text x="130" y="140" text-anchor="middle" font-size="34" fill="#231f20">$ ◊ <tspan font-style="italic">a</tspan></text><path d="M 210 128 L 280 128" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af5)"/><path d="M 280 128 L 210 128" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af5)"/><path d="M 335 60 L 490 60 L 490 200 L 335 200 Z" fill="none" stroke="#6B0F1A" stroke-width="2"/><path d="M 340 194 L 484 66" fill="none" stroke="#6B0F1A" stroke-width="2" stroke-dasharray="7 5"/><text x="318" y="64" text-anchor="end" font-size="20" fill="#231f20">S</text><text x="506" y="64" text-anchor="start" font-size="20" fill="#231f20" font-style="italic">a</text><text x="318" y="210" text-anchor="end" font-size="20" fill="#231f20"><tspan font-style="italic">a</tspan>′</text><text x="506" y="210" text-anchor="start" font-size="20" fill="#231f20">A</text></svg><figcaption><strong>Desenho 5.</strong> O losango da fórmula e o quadrado de que ele provém. Nos vértices, o sujeito (S), o pequeno outro (<em>a</em>), o eu (<em>a</em>′) e o grande Outro (A). <span class="fonte">Redesenhado a partir da estenotipia francesa do Seminário 5, 11 de junho de 1958, PDF 2–3.</span></figcaption></figure>
+<p>O losango é o quadrado do esquema L, dobrado em sinal. Escrever que o sujeito está em relação com alguma coisa por meio do losango é dizer que essa relação nunca tem só dois termos. Entre alguém e aquilo que deseja, há sempre quatro cantos: o sujeito, seu semelhante, seu eu e o Outro.</p>
+<p>Em seguida ele lê a linha de cima. Ela não é uma segunda fala, dita mais alto. É o horizonte de toda fala, aquilo que se abre pelo simples fato de haver significante: apelo de presença, demanda de amor, e também o ódio e a ignorância.<span id="r16"></span><sup><a href="#n16">16</a></sup></p>
+<p>Nessa linha há um ponto que corresponde à mensagem de baixo. É o significante do Outro barrado, S(Ⱥ). Em 1958, Lacan o define como o significante de que o Outro está, ele também, marcado pelo significante. E acrescenta algo que se costuma esquecer: essa mensagem é uma possibilidade. O grafo reserva o lugar. Nada garante que ela se produza.<span id="r17"></span><sup><a href="#n17">17</a></sup></p>
+<figure class="des" data-f="f6"><svg viewBox="38.17908269708806 12.478307550603688 471.532001842152 331.308613170277" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A linha de Φ a Δ, 11 de junho de 1958" font-family="'Times New Roman','Liberation Serif',serif"><defs><radialGradient id="gf6" cx="50%" cy="50%" r="72%"><stop offset="0" stop-color="#fffdf9"/><stop offset=".72" stop-color="#faf4e8"/><stop offset="1" stop-color="#f1e6d2"/></radialGradient><marker id="af6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#6B0F1A"/></marker></defs><rect x="38.18" y="12.48" width="471.53" height="331.31" fill="#fffdf9" stroke="none" stroke-width="0.00"/><rect x="38.94" y="13.24" width="470.01" height="329.79" fill="none" stroke="#6B0F1A" stroke-width="1.52"/><rect x="39.99" y="14.29" width="467.91" height="327.68" fill="none" stroke="#c5a059" stroke-width="0.53"/><rect x="42.86" y="17.16" width="462.18" height="321.95" fill="url(#gf6)" stroke="#6B0F1A" stroke-width="0.88"/><rect x="45.49" y="19.79" width="456.91" height="316.69" fill="none" stroke="#c5a059" stroke-width="0.41"/><rect x="268.39" y="12.71" width="11.11" height="7.25" fill="#fffdf9"/><rect x="-1.04" y="-1.04" width="2.08" height="2.08" fill="#c5a059" transform="translate(273.95 14.52) rotate(45)"/><rect x="-1.04" y="-1.04" width="2.08" height="2.08" fill="#c5a059" transform="translate(273.95 18.15) rotate(45)"/><rect x="-1.04" y="-1.04" width="2.08" height="2.08" fill="#c5a059" transform="translate(272.13 16.34) rotate(45)"/><rect x="-1.04" y="-1.04" width="2.08" height="2.08" fill="#c5a059" transform="translate(275.76 16.34) rotate(45)"/><rect x="268.39" y="336.30" width="11.11" height="7.25" fill="#fffdf9"/><rect x="-1.04" y="-1.04" width="2.08" height="2.08" fill="#c5a059" transform="translate(273.95 338.12) rotate(45)"/><rect x="-1.04" y="-1.04" width="2.08" height="2.08" fill="#c5a059" transform="translate(273.95 341.74) rotate(45)"/><rect x="-1.04" y="-1.04" width="2.08" height="2.08" fill="#c5a059" transform="translate(272.13 339.93) rotate(45)"/><rect x="-1.04" y="-1.04" width="2.08" height="2.08" fill="#c5a059" transform="translate(275.76 339.93) rotate(45)"/><path d="M 318 292 C 330 262 312 250 312 222 C 312 180 340 150 340 105 C 340 30 220 30 220 105 C 220 150 246 180 246 222 C 246 250 240 268 234 296" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af6)"/><polygon points="-7,6 7,6 0,-8" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="1.8" transform="translate(320 300) rotate(-14)"/><path d="M 120 172 Q 280 92 440 168" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af6)"/><polygon points="-7,6 7,6 0,-8" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="1.8" transform="translate(114 175) rotate(-62)"/><path d="M 150 262 Q 280 206 410 258" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af6)"/><polygon points="-7,6 7,6 0,-8" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="1.8" transform="translate(144 265) rotate(-62)"/><path d="M 243 196 L 317 196" fill="none" stroke="#6B0F1A" stroke-width="2"/><path d="M 246 244 L 312 244" fill="none" stroke="#6B0F1A" stroke-width="2"/><text x="92" y="180" text-anchor="end" font-size="24" fill="#231f20">Φ</text><text x="458" y="178" text-anchor="start" font-size="24" fill="#231f20">Δ</text></svg><figcaption><strong>Desenho 6.</strong> A linha do fundo, do falo (Φ) ao ponto de partida do sujeito (Δ). <span class="fonte">Redesenhado a partir da estenotipia francesa do Seminário 5, 11 de junho de 1958, PDF 6.</span></figcaption></figure>
+<p>O pequeno desenho que acompanha essa passagem mostra a linha superior indo do falo (Φ) ao delta (Δ). É a ela que a transferência se prende. O que o analista faz, e sobretudo o que se abstém de fazer, tem efeito entre as duas linhas.</p>
+<p>Falta uma semana para o fim do ano letivo. Em 18 de junho, Lacan imagina uma sociedade perfeita, em que cada necessidade teria o seu sinal, como a campainha do laboratório. Todos seriam satisfeitos, e ninguém desejaria.<span id="r18"></span><sup><a href="#n18">18</a></sup> A utopia serve para mostrar o que somos: seres em que o sinal falha, e a falha faz falar.</p>
+<p class="escr"><strong>Como isso ficou nos Escritos</strong></p>
+<div class="cnome"><p>Desejo</p></div><div class="cfrase"><p>“se esboça na margem em que a demanda se rasga da necessidade” (PDF 417)</p></div>
+<div class="cnome"><p>Articulado, não articulável</p></div><div class="cfrase"><p>“que o desejo seja articulado é justamente por isso que ele não é articulável” (PDF 412)</p></div>
+<h1 id="s10">Segunda parte. Seminário 6: o desejo ganha um lugar</h1>
+<div class="subt"><p>O desejo e sua interpretação, 1958–1959</p></div>
+<h2 id="s11">8. Três desenhos no mesmo quadro</h2>
+<p>No dia 12 de novembro de 1958, primeira lição do novo ano, Lacan escreve no quadro três esquemas lado a lado. São o mesmo grafo em três momentos de complicação.</p>
+<figure class="des" data-f="f7"><svg viewBox="-23.187399222634042 34.53152243874291 885.1558882279829 428.2147261186079" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Os três esquemas de 12 de novembro de 1958" font-family="'Times New Roman','Liberation Serif',serif"><defs><radialGradient id="gf7" cx="50%" cy="50%" r="72%"><stop offset="0" stop-color="#fffdf9"/><stop offset=".72" stop-color="#faf4e8"/><stop offset="1" stop-color="#f1e6d2"/></radialGradient><marker id="af7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#6B0F1A"/></marker></defs><rect x="-23.19" y="34.53" width="885.16" height="428.21" fill="#fffdf9" stroke="none" stroke-width="0.00"/><rect x="-21.76" y="35.96" width="882.30" height="425.36" fill="none" stroke="#6B0F1A" stroke-width="2.85"/><rect x="-19.78" y="37.93" width="878.35" height="421.41" fill="none" stroke="#c5a059" stroke-width="0.99"/><rect x="-14.41" y="43.31" width="867.59" height="410.65" fill="url(#gf7)" stroke="#6B0F1A" stroke-width="1.65"/><rect x="-9.47" y="48.25" width="857.72" height="400.77" fill="none" stroke="#c5a059" stroke-width="0.77"/><rect x="408.96" y="34.97" width="20.85" height="13.61" fill="#fffdf9"/><rect x="-1.96" y="-1.96" width="3.91" height="3.91" fill="#c5a059" transform="translate(419.39 38.37) rotate(45)"/><rect x="-1.96" y="-1.96" width="3.91" height="3.91" fill="#c5a059" transform="translate(419.39 45.18) rotate(45)"/><rect x="-1.96" y="-1.96" width="3.91" height="3.91" fill="#c5a059" transform="translate(415.99 41.78) rotate(45)"/><rect x="-1.96" y="-1.96" width="3.91" height="3.91" fill="#c5a059" transform="translate(422.79 41.78) rotate(45)"/><rect x="408.96" y="448.70" width="20.85" height="13.61" fill="#fffdf9"/><rect x="-1.96" y="-1.96" width="3.91" height="3.91" fill="#c5a059" transform="translate(419.39 452.10) rotate(45)"/><rect x="-1.96" y="-1.96" width="3.91" height="3.91" fill="#c5a059" transform="translate(419.39 458.90) rotate(45)"/><rect x="-1.96" y="-1.96" width="3.91" height="3.91" fill="#c5a059" transform="translate(415.99 455.50) rotate(45)"/><rect x="-1.96" y="-1.96" width="3.91" height="3.91" fill="#c5a059" transform="translate(422.79 455.50) rotate(45)"/><path d="M 178 330 C 170 270 168 220 166 180 C 164 100 100 100 96 188 C 94 230 92 270 92 320" fill="none" stroke="#6B0F1A" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#af7)"/><polygon points="-7,6 7,6 0,-8" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="1.8" transform="translate(179 338) rotate(0)"/><path d="M 230 214 Q 130 146 52 228" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af7)"/><circle cx="97" cy="186" r="7" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><circle cx="166" cy="178" r="7" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><text x="80" y="170" text-anchor="end" font-size="20" fill="#231f20">M</text><text x="182" y="168" text-anchor="start" font-size="20" fill="#231f20">C</text><text x="34" y="248" text-anchor="middle" font-size="20" fill="#231f20">D</text><text x="92" y="352" text-anchor="middle" font-size="20" fill="#231f20">I</text><text x="180" y="366" text-anchor="middle" font-size="20" fill="#231f20">Ça</text><text x="135" y="408" text-anchor="middle" font-size="20" fill="#231f20">(1)</text><path d="M 420 330 L 410 186" fill="none" stroke="#6B0F1A" stroke-width="2" stroke-dasharray="7 5"/><polygon points="-7,6 7,6 0,-8" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="1.8" transform="translate(420 338) rotate(0)"/><path d="M 410 186 C 402 88 318 88 312 180" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af7)"/><path d="M 312 186 L 296 262 L 280 330" fill="none" stroke="#6B0F1A" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#af7)"/><path d="M 262 212 Q 360 158 474 214" fill="none" stroke="#6B0F1A" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#af7)"/><path d="M 254 296 Q 356 236 484 298" fill="none" stroke="#6B0F1A" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#af7)"/><circle cx="311" cy="190" r="7" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><circle cx="410" cy="184" r="7" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><circle cx="297" cy="270" r="7" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><circle cx="416" cy="264" r="7" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><text x="294" y="176" text-anchor="end" font-size="20" fill="#231f20">S(A)</text><text x="426" y="170" text-anchor="start" font-size="20" fill="#231f20">A ◊ <tspan font-style="italic">d</tspan></text><text x="280" y="256" text-anchor="end" font-size="20" fill="#231f20"><tspan font-style="italic">s</tspan>(A)</text><text x="432" y="254" text-anchor="start" font-size="20" fill="#231f20">A</text><text x="420" y="364" text-anchor="middle" font-size="20" fill="#231f20">Δ</text><text x="358" y="408" text-anchor="middle" font-size="20" fill="#231f20">(2)</text><path d="M 748 330 L 744 250 L 734 158 C 722 60 640 60 632 158 L 616 250 L 604 330" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af7)"/><polygon points="-7,6 7,6 0,-8" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="1.8" transform="translate(748 338) rotate(0)"/><path d="M 574 186 Q 680 124 800 180" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af7)"/><path d="M 560 280 Q 680 222 812 278" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af7)"/><path d="M 626 206 L 740 206" fill="none" stroke="#6B0F1A" stroke-width="2" stroke-dasharray="7 5"/><path d="M 613 300 L 746 300" fill="none" stroke="#6B0F1A" stroke-width="2"/><circle cx="630" cy="164" r="7" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><circle cx="735" cy="160" r="7" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><circle cx="617" cy="254" r="7" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><circle cx="744" cy="252" r="7" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><text x="612" y="148" text-anchor="end" font-size="20" fill="#231f20">S(Ⱥ)</text><text x="752" y="146" text-anchor="start" font-size="20" fill="#231f20">$ ◊ D</text><text x="600" y="242" text-anchor="end" font-size="20" fill="#231f20"><tspan font-style="italic">s</tspan>(A)</text><text x="764" y="244" text-anchor="start" font-size="20" fill="#231f20">A</text><text x="598" y="312" text-anchor="end" font-size="20" fill="#231f20"><tspan font-style="italic">i</tspan>(<tspan font-style="italic">a</tspan>)</text><text x="764" y="310" text-anchor="start" font-size="20" fill="#231f20" font-style="italic">m</text><text x="748" y="364" text-anchor="middle" font-size="20" fill="#231f20">Δ</text><text x="682" y="408" text-anchor="middle" font-size="20" fill="#231f20">(3)</text></svg><figcaption><strong>Desenho 7.</strong> Os três esquemas de 12 de novembro de 1958. No primeiro, a mensagem (M) e o código (C); no segundo, a abertura do andar de cima; no terceiro, o grafo inteiro. <span class="fonte">Redesenhado a partir da estenotipia francesa do Seminário 6, 12 de novembro de 1958, PDF 18. O traço é o de quem anotou a lição; no segundo esquema, a letra do alto, à esquerda, é pouco nítida e pode estar barrada.</span></figcaption></figure>
+<p>Ele avisa logo: não se trata de fases do desenvolvimento. A ordem é lógica. O primeiro esquema está suposto no segundo, e o segundo no terceiro.<span id="r19"></span><sup><a href="#n19">19</a></sup> O aviso vale também contra uma leitura frequente do grafo, a que o percorre como se fosse a biografia de um bebê.</p>
+<p>No primeiro, uma linha corre no tempo: é a cadeia significante, a sucessão. Outra vem de trás e a corta em dois pontos. No primeiro corte está o código, a bateria simultânea dos significantes, que a criança encontra já pronta ao se dirigir a alguém que fala. No segundo, a mensagem, que só toma forma depois, por retorno.<span id="r20"></span><sup><a href="#n20">20</a></sup></p>
+<p>Na partida desse circuito, Lacan escreve o Isso (<em>Ça</em>); na chegada, a primeira identificação (I). Ainda não é o ideal do eu, adverte. É uma primeira marca, como a assinatura de alguém sobre o sujeito, recebida na relação com o Outro.</p>
+<p>No segundo esquema, a criança talvez ainda não saiba construir um discurso, mas já sabe falar, no sentido forte: chama. E chamar é dirigir-se ao Outro como presença que se destaca sobre um fundo de ausência. É o instante do <em>fort-da</em>, o jogo do carretel que Freud viu no neto.<span id="r21"></span><sup><a href="#n21">21</a></sup></p>
+<p>A partir daí, o que se diz e o ato de dizer já não coincidem. A enunciação sobrepõe-se ao enunciado, e algo do sujeito, preso nessa dobra, fica inconsciente na própria articulação da fala.<span id="r22"></span><sup><a href="#n22">22</a></sup> Os dois andares do grafo são essa diferença posta em desenho.</p>
+<h2 id="s12">9. Sem recurso diante do desejo</h2>
+<p>O terceiro esquema acrescenta o que faltava, e Lacan o introduz com uma palavra de Freud: <em>Hilflosigkeit</em>, o desamparo. Diante do desejo do Outro, em sua primeira presença, opaca e obscura, o sujeito está sem recurso.<span id="r23"></span><sup><a href="#n23">23</a></sup></p>
+<figure class="des" data-f="f12"><svg viewBox="96.40717163085935 -83.05698194627644 513.7519409179688 643.8579519296622" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="O grafo com desamparo e angústia, 12 de novembro de 1958" font-family="'Times New Roman','Liberation Serif',serif"><defs><radialGradient id="gf12" cx="50%" cy="50%" r="72%"><stop offset="0" stop-color="#fffdf9"/><stop offset=".72" stop-color="#faf4e8"/><stop offset="1" stop-color="#f1e6d2"/></radialGradient><marker id="af12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#6B0F1A"/></marker></defs><rect x="96.41" y="-83.06" width="513.75" height="643.86" fill="#fffdf9" stroke="none" stroke-width="0.00"/><rect x="97.74" y="-81.72" width="511.08" height="641.19" fill="none" stroke="#6B0F1A" stroke-width="2.67"/><rect x="99.59" y="-79.87" width="507.38" height="637.49" fill="none" stroke="#c5a059" stroke-width="0.92"/><rect x="104.63" y="-74.84" width="497.31" height="627.42" fill="url(#gf12)" stroke="#6B0F1A" stroke-width="1.54"/><rect x="109.25" y="-70.21" width="488.06" height="618.17" fill="none" stroke="#c5a059" stroke-width="0.72"/><rect x="343.52" y="-82.65" width="19.52" height="12.74" fill="#fffdf9"/><rect x="-1.83" y="-1.83" width="3.66" height="3.66" fill="#c5a059" transform="translate(353.28 -79.46) rotate(45)"/><rect x="-1.83" y="-1.83" width="3.66" height="3.66" fill="#c5a059" transform="translate(353.28 -73.09) rotate(45)"/><rect x="-1.83" y="-1.83" width="3.66" height="3.66" fill="#c5a059" transform="translate(350.10 -76.28) rotate(45)"/><rect x="-1.83" y="-1.83" width="3.66" height="3.66" fill="#c5a059" transform="translate(356.47 -76.28) rotate(45)"/><rect x="343.52" y="547.65" width="19.52" height="12.74" fill="#fffdf9"/><rect x="-1.83" y="-1.83" width="3.66" height="3.66" fill="#c5a059" transform="translate(353.28 550.83) rotate(45)"/><rect x="-1.83" y="-1.83" width="3.66" height="3.66" fill="#c5a059" transform="translate(353.28 557.20) rotate(45)"/><rect x="-1.83" y="-1.83" width="3.66" height="3.66" fill="#c5a059" transform="translate(350.10 554.02) rotate(45)"/><rect x="-1.83" y="-1.83" width="3.66" height="3.66" fill="#c5a059" transform="translate(356.47 554.02) rotate(45)"/><path d="M 400 368 L 414 262" fill="none" stroke="#6B0F1A" stroke-width="2" stroke-dasharray="7 5"/><polygon points="-7,6 7,6 0,-8" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="1.8" transform="translate(399 376) rotate(8)"/><path d="M 414 336 L 414 256 L 410 134 C 392 50 236 40 210 122" fill="none" stroke="#6B0F1A" stroke-width="2"/><path d="M 212 136 L 216 250" fill="none" stroke="#6B0F1A" stroke-width="2" stroke-dasharray="7 5"/><path d="M 216 250 L 226 380" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af12)"/><path d="M 212 156 L 410 156" fill="none" stroke="#6B0F1A" stroke-width="2"/><path d="M 222 336 L 414 336" fill="none" stroke="#6B0F1A" stroke-width="2"/><path d="M 214 116 Q 310 84 404 118" fill="none" stroke="#6B0F1A" stroke-width="2" stroke-dasharray="7 5"/><path d="M 150 272 Q 310 216 500 274" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af12)"/><circle cx="210" cy="130" r="7" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><circle cx="410" cy="130" r="7" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><circle cx="216" cy="250" r="7" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><circle cx="414" cy="248" r="7" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><text x="196" y="104" text-anchor="end" font-size="20" fill="#231f20">S(Ⱥ)</text><text x="428" y="104" text-anchor="start" font-size="20" fill="#231f20">$ ◊ D</text><text x="196" y="162" text-anchor="end" font-size="20" fill="#231f20">$ ◊ <tspan font-style="italic">a</tspan></text><text x="438" y="170" text-anchor="start" font-size="20" fill="#231f20" font-style="italic">d</text><text x="490" y="170" text-anchor="start" font-size="19" fill="#231f20" font-style="italic">détresse</text><text x="196" y="240" text-anchor="end" font-size="20" fill="#231f20"><tspan font-style="italic">s</tspan>(A)</text><text x="430" y="238" text-anchor="start" font-size="20" fill="#231f20">A</text><text x="204" y="342" text-anchor="end" font-size="20" fill="#231f20"><tspan font-style="italic">i</tspan>(<tspan font-style="italic">a</tspan>)</text><text x="490" y="318" text-anchor="start" font-size="19" fill="#231f20" font-style="italic">angoisse</text><text x="399" y="408" text-anchor="middle" font-size="20" fill="#231f20">Δ</text></svg><figcaption><strong>Desenho 8.</strong> O terceiro esquema retomado no fim da mesma lição. Ao lado do desejo (<em>d</em>), a palavra <em>détresse</em>, desamparo; mais abaixo, <em>angoisse</em>, angústia. <span class="fonte">Redesenhado a partir da estenotipia francesa do Seminário 6, 12 de novembro de 1958, PDF 31, página manuscrita. O <em>m</em> do eu não está escrito nessa versão.</span></figcaption></figure>
+<p>O desenho localiza as duas experiências em alturas diferentes. O desamparo fica junto do desejo. A angústia fica mais embaixo, porque Lacan segue aqui o Freud de <em>Inibição, sintoma e angústia</em>: ela é um sinal, e um sinal que se produz no eu.<span id="r24"></span><sup><a href="#n24">24</a></sup></p>
+<p>O que faz o sujeito, assim desarmado? Recorre ao que tem. Toma emprestado à experiência do espelho, ao jogo de prestígio, submissão e derrota com o semelhante, os meios de aparar o golpe. É com o seu eu que ele se defende.<span id="r25"></span><sup><a href="#n25">25</a></sup> A observação dá outra cor ao imaginário. O eu não é só engano. É também o primeiro abrigo.</p>
+<p>Mas há uma saída que não é o eu. O que o sujeito reflete nesses jogos é ele mesmo enquanto falante, e isso já não cabe na imagem. Esse lugar de saída, onde o desejo aprende a se situar, é a fantasia. Daí uma tese que reorganiza a clínica inteira: o desejo humano não se ajusta a um objeto, mas a uma fantasia.<span id="r26"></span><sup><a href="#n26">26</a></sup></p>
+<div class="neofito"><p><strong>Em palavras simples.</strong> Uma criança percebe que a mãe olha para longe. Não sabe para onde, nem por quê. Não é fome, não é frio: é não saber o que ela quer. Para não ficar nesse vazio, a criança inventa uma cena em que ocupa algum lugar, o do pequeno rei, o do culpado, o do que salva. A cena não explica a mãe. Mas dá à criança um chão. Lacan chama essa cena de fantasia.</p></div>
+<h2 id="s13">10. O <em>je</em> que assume falar</h2>
+<p>Na semana seguinte, 19 de novembro, Lacan volta ao grafo com calma e diz para que ele serve: para se localizar. Para não confundir o recalcado, o desejo e o inconsciente, três coisas que se costumam tomar uma pela outra.<span id="r27"></span><sup><a href="#n27">27</a></sup></p>
+<p>Os dois andares não são uma função inferior e outra superior. Trabalham ao mesmo tempo, no menor ato de fala. Quem diz “bom dia” já está nos dois.<span id="r28"></span><sup><a href="#n28">28</a></sup></p>
+<p>Então, qual é a diferença entre eles? No de baixo, o sujeito recebe a estrutura da linguagem. Sofre-a. Sua necessidade passa pelos desfiladeiros da demanda e sai em pedaços. No de cima, está em jogo o sujeito que assume o ato de falar: o sujeito enquanto <em>je</em>.<span id="r29"></span><sup><a href="#n29">29</a></sup></p>
+<p>Essa passagem merece atenção, porque ilumina a diferença entre os dois “eus” do francês. O <em>je</em> da gramática, a palavrinha que designa quem está falando, pode aparecer em qualquer frase do andar de baixo. Mas o <em>je</em> que Lacan procura no segundo andar não é só esse. Ele o ouve em frases que fazem alguém existir de outro modo, como o “levanta-te e anda”, ou o “tu és aquele que me seguirá”.<span id="r30"></span><sup><a href="#n30">30</a></sup></p>
+<p>O eu (<em>m</em>), por sua vez, está em outra parte: no atalho imaginário, em relação com a imagem do outro. O <em>moi</em> mora no primeiro andar. O <em>je</em>, no sentido que mais importa à psicanálise, só se põe em questão no segundo.</p>
+<p>E ali ele não se possui. Freud ensina, e Lacan insiste, que o sujeito não sabe o que faz quando fala. O <em>je</em> do segundo andar não é um dono da casa mais bem escondido. É uma pergunta.</p>
+<h2 id="s14">11. Que queres?</h2>
+<p>A pergunta vem do Outro. Lacan a encontra num romance do século XVIII, <em>O diabo enamorado</em>, de Cazotte: numa caverna perto de Nápoles, o rapaz invoca o diabo, e uma cabeça monstruosa lhe responde em italiano, <em>Che vuoi?</em>, que queres?</p>
+<p>Na primeira lição, ele já havia dito por que essa voz importa. O sujeito encontra o desejo primeiro como desejo do Outro.<span id="r31"></span><sup><a href="#n31">31</a></sup> Na segunda, nota que o próprio desenho tem a forma de um ponto de interrogação, e que o andar de cima só vale a partir dessa pergunta.<span id="r32"></span><sup><a href="#n32">32</a></sup></p>
+<p>A resposta também tem lugar no grafo. Assim como em baixo há um código e uma mensagem, em cima há um tesouro de significantes inconscientes, $ ◊ D, em que a demanda toma formas como a oral e a anal, e há uma mensagem, S(Ⱥ), que responde ao <em>Che vuoi?</em>. Uma resposta perigosa, comenta ele.<span id="r33"></span><sup><a href="#n33">33</a></sup></p>
+<p>Entre esse código e essa mensagem corre uma linha pontilhada, que passa por dois termos: o desejo (<em>d</em>) e a fantasia ($ ◊ <em>a</em>). E Lacan repete a homologia do ano anterior: essa linha está para o andar de cima como a que liga o eu à imagem do outro está para o de baixo.<span id="r34"></span><sup><a href="#n34">34</a></sup></p>
+<p>Fica assim respondida a pergunta que dá título ao ano. Onde está o desejo? No intervalo. Não na frase, nem atrás dela, mas na abertura entre os dois discursos. Por isso Lacan o distingue do <em>Wunsch</em> freudiano, o desejo que o sonho formula. O <em>Wunsch</em> já é um desejo articulado, posto em linha. O outro é bem mais difícil de apanhar, mesmo num sonho.<span id="r35"></span><sup><a href="#n35">35</a></sup></p>
+<p>O ano anterior havia começado pelo chiste. Este começará pelo sonho. O grafo passa de uma formação do inconsciente a outra e continua servindo.</p>
+<p class="escr"><strong>Como isso ficou nos Escritos</strong></p>
+<div class="cnome"><p>Desejo do Outro</p></div><div class="cfrase"><p>“o desejo do homem é o desejo do Outro” (PDF 417)</p></div>
+<div class="cnome"><p>O [Eu], je</p></div><div class="cfrase"><p>“é assim que advém o [Eu] como sujeito” (PDF 411)</p></div>
+<div class="cnome"><p>Fantasia</p></div><div class="cfrase"><p>“o ‘estojo’ daquele [Eu] que é primordialmente recalcado” (PDF 418)</p></div>
+<h1 id="s15">Terceira parte. Os Escritos: a versão completa</h1>
+<div class="subt"><p>Subversão do sujeito e dialética do desejo, 1960</p></div>
+<h2 id="s16">12. A célula elementar</h2>
+<p>Em setembro de 1960, num colóquio de filósofos em Royaumont, Lacan apresenta o grafo a um público que não acompanhou os seminários. É obrigado a reconstruí-lo desde o começo. Numa nota, lembra a origem: o grafo foi feito para o seminário sobre as formações do inconsciente, a partir da estrutura do chiste, diante de um auditório surpreso.<span id="r36"></span><sup><a href="#n36">36</a></sup></p>
+<figure class="des" data-f="f8"><svg viewBox="30.329628545587695 -87.83826565252713 499.5283192027699 626.0322441956793" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafo 1" font-family="'Times New Roman','Liberation Serif',serif"><defs><radialGradient id="gf8" cx="50%" cy="50%" r="72%"><stop offset="0" stop-color="#fffdf9"/><stop offset=".72" stop-color="#faf4e8"/><stop offset="1" stop-color="#f1e6d2"/></radialGradient><marker id="af8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#6B0F1A"/></marker></defs><rect x="30.33" y="-87.84" width="499.53" height="626.03" fill="#fffdf9" stroke="none" stroke-width="0.00"/><rect x="31.63" y="-86.54" width="496.93" height="623.43" fill="none" stroke="#6B0F1A" stroke-width="2.60"/><rect x="33.43" y="-84.74" width="493.33" height="619.84" fill="none" stroke="#c5a059" stroke-width="0.90"/><rect x="38.32" y="-79.85" width="483.54" height="610.05" fill="url(#gf8)" stroke="#6B0F1A" stroke-width="1.50"/><rect x="42.82" y="-75.35" width="474.55" height="601.06" fill="none" stroke="#c5a059" stroke-width="0.70"/><rect x="270.60" y="-87.44" width="18.98" height="12.39" fill="#fffdf9"/><rect x="-1.78" y="-1.78" width="3.56" height="3.56" fill="#c5a059" transform="translate(280.09 -84.34) rotate(45)"/><rect x="-1.78" y="-1.78" width="3.56" height="3.56" fill="#c5a059" transform="translate(280.09 -78.15) rotate(45)"/><rect x="-1.78" y="-1.78" width="3.56" height="3.56" fill="#c5a059" transform="translate(277.00 -81.24) rotate(45)"/><rect x="-1.78" y="-1.78" width="3.56" height="3.56" fill="#c5a059" transform="translate(283.19 -81.24) rotate(45)"/><rect x="270.60" y="525.41" width="18.98" height="12.39" fill="#fffdf9"/><rect x="-1.78" y="-1.78" width="3.56" height="3.56" fill="#c5a059" transform="translate(280.09 528.50) rotate(45)"/><rect x="-1.78" y="-1.78" width="3.56" height="3.56" fill="#c5a059" transform="translate(280.09 534.70) rotate(45)"/><rect x="-1.78" y="-1.78" width="3.56" height="3.56" fill="#c5a059" transform="translate(277.00 531.60) rotate(45)"/><rect x="-1.78" y="-1.78" width="3.56" height="3.56" fill="#c5a059" transform="translate(283.19 531.60) rotate(45)"/><path d="M 112 200 Q 280 90 448 198" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af8)"/><polygon points="-7,6 7,6 0,-8" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="1.8" transform="translate(106 204) rotate(-58)"/><path d="M 364 322 L 392 170 C 398 50 166 50 172 170 L 198 318" fill="none" stroke="#6B0F1A" stroke-width="2" marker-end="url(#af8)"/><polygon points="-7,6 7,6 0,-8" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="1.8" transform="translate(363 330) rotate(8)"/><text x="88" y="226" text-anchor="middle" font-size="20" fill="#231f20">S</text><text x="470" y="222" text-anchor="middle" font-size="20" fill="#231f20">S′</text><text x="200" y="352" text-anchor="middle" font-size="20" fill="#231f20">$</text><text x="362" y="366" text-anchor="middle" font-size="20" fill="#231f20">Δ</text></svg><figcaption><strong>Desenho 9.</strong> Grafo 1. A cadeia significante, de S a S′, é cruzada duas vezes pelo vetor que parte do sujeito mítico da necessidade (Δ) e chega ao sujeito barrado ($). <span class="fonte">Redesenhado a partir dos <em>Escritos</em>, PDF 412.</span></figcaption></figure>
+<p>O desenho de 1957 está aqui, reduzido ao osso. Sumiram as letras gregas, o atalho, as asas. Restou o gancho: um vetor que atravessa a cadeia duas vezes, em sentido contrário, como o anzol que fisga o peixe.</p>
+<p>É o ponto de basta. Na diacronia, a frase só fecha sua significação com o último termo. Na sincronia, mais escondida, está a metáfora, e Lacan a ilustra com uma graça infantil: a criança que declara que o cachorro faz miau e o gato faz au-au. De um só golpe, ela desprende a coisa do seu grito e eleva o signo à função do significante.<span id="r37"></span><sup><a href="#n37">37</a></sup></p>
+<p>A novidade maior está nas pontas. Quem parte é um vivente que só podemos supor. Quem chega é o sujeito barrado. Atravessar a linguagem custa a inteireza que, de resto, só imaginamos ter tido.</p>
+<h2 id="s17">13. O Outro que já não é o código</h2>
+<figure class="des" data-f="f9"><svg viewBox="-9.090905276211856 217.71778008507158 698.1818181818182 874.9940968122787" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafo 2"><defs><radialGradient id="gf9" cx="50%" cy="50%" r="72%"><stop offset="0" stop-color="#fffdf9"/><stop offset=".72" stop-color="#faf4e8"/><stop offset="1" stop-color="#f1e6d2"/></radialGradient><marker id="mf9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6B0F1A"/></marker></defs><rect x="-9.09" y="217.72" width="698.18" height="874.99" fill="#fffdf9" stroke="none" stroke-width="0.00"/><rect x="-7.28" y="219.53" width="694.55" height="871.36" fill="none" stroke="#6B0F1A" stroke-width="3.63"/><rect x="-4.76" y="222.05" width="689.52" height="866.34" fill="none" stroke="#c5a059" stroke-width="1.26"/><rect x="2.08" y="228.89" width="675.84" height="852.65" fill="url(#gf9)" stroke="#6B0F1A" stroke-width="2.09"/><rect x="8.36" y="235.17" width="663.27" height="840.09" fill="none" stroke="#c5a059" stroke-width="0.98"/><rect x="326.73" y="218.28" width="26.53" height="17.31" fill="#fffdf9"/><rect x="-2.49" y="-2.49" width="4.98" height="4.98" fill="#c5a059" transform="translate(340.00 222.61) rotate(45)"/><rect x="-2.49" y="-2.49" width="4.98" height="4.98" fill="#c5a059" transform="translate(340.00 231.26) rotate(45)"/><rect x="-2.49" y="-2.49" width="4.98" height="4.98" fill="#c5a059" transform="translate(335.67 226.93) rotate(45)"/><rect x="-2.49" y="-2.49" width="4.98" height="4.98" fill="#c5a059" transform="translate(344.33 226.93) rotate(45)"/><rect x="326.73" y="1074.84" width="26.53" height="17.31" fill="#fffdf9"/><rect x="-2.49" y="-2.49" width="4.98" height="4.98" fill="#c5a059" transform="translate(340.00 1079.17) rotate(45)"/><rect x="-2.49" y="-2.49" width="4.98" height="4.98" fill="#c5a059" transform="translate(340.00 1087.82) rotate(45)"/><rect x="-2.49" y="-2.49" width="4.98" height="4.98" fill="#c5a059" transform="translate(335.67 1083.50) rotate(45)"/><rect x="-2.49" y="-2.49" width="4.98" height="4.98" fill="#c5a059" transform="translate(344.33 1083.50) rotate(45)"/><path d="M 132 600 L 255 535 Q 387 478 520 535 L 640 592" fill="none" stroke="#6B0F1A" stroke-width="2.2" marker-end="url(#mf9)"/><polygon points="-9,-7 -9,7 9,0" fill="#6B0F1A" transform="translate(392 506)"/><polygon points="-9,7 9,7 0,-10" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2" transform="translate(128 606) rotate(-62)"/><text x="40" y="578" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" text-anchor="start">Significante</text><text x="606" y="630" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" text-anchor="start">Voz</text><path d="M 458 818 L 505 565" fill="none" stroke="#6B0F1A" stroke-width="2.2" marker-end="url(#mf9)"/><circle cx="520" cy="535" r="31" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><text x="520" y="535" font-family="Times New Roman,Liberation Serif,serif" fill="#6B0F1A" font-weight="600" text-anchor="middle" dominant-baseline="central" font-size="21">A</text><path d="M 508 498 Q 390 370 272 496" fill="none" stroke="#6B0F1A" stroke-width="2.2" marker-end="url(#mf9)"/><circle cx="255" cy="535" r="31" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><text x="255" y="535" font-family="Times New Roman,Liberation Serif,serif" fill="#6B0F1A" font-weight="600" text-anchor="middle" dominant-baseline="central" font-size="21"><tspan font-style="italic">s</tspan>(A)</text><path d="M 262 565 L 312 838" fill="none" stroke="#6B0F1A" stroke-width="2.2" marker-end="url(#mf9)"/><text x="312" y="872" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" text-anchor="middle">I(A)</text><polygon points="-9,7 9,7 0,-10" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2" transform="translate(456 826) rotate(8)"/><text x="442" y="872" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" text-anchor="start">$</text><text x="520" y="690" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" text-anchor="start" font-style="italic">i(a)</text><text x="268" y="690" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" text-anchor="end" font-style="italic">m</text><path d="M 476 722 Q 478 686 450 684 L 345 684 Q 303 684 298 645 L 276 572" fill="none" stroke="#6B0F1A" stroke-width="2.2" marker-end="url(#mf9)"/></svg><figcaption><strong>Desenho 10.</strong> Grafo 2. Na partida, o sujeito barrado ($); na chegada, o ideal do eu, I(A). Entre a imagem do outro, <em>i(a)</em>, à direita, e o eu (<em>m</em>), à esquerda, o atalho imaginário. <span class="fonte">Redesenhado a partir dos <em>Escritos</em>, PDF 414.</span></figcaption></figure>
+<p>Três mudanças separam este andar daquele de 1958.</p>
+<p><strong>A primeira é uma palavra corrigida.</strong> Durante o Seminário 5 e ainda no Seminário 6, o Outro era o lugar do código. Agora, o ponto A é “o lugar do tesouro do significante, o que não quer dizer do código”.<span id="r38"></span><sup><a href="#n38">38</a></sup> Um código liga cada sinal a uma coisa. No tesouro, cada significante só vale por se opor aos outros. A expressão “tesouro” já circulava nos seminários; o que cai em 1960 é a equivalência.</p>
+<p>Os dois pontos de cruzamento também não são da mesma natureza. A é um lugar. O significado do Outro, <em>s</em>(A), é um momento, a pontuação em que o sentido se fecha. Um existe no espaço da língua, o outro só acontece.</p>
+<p><strong>A segunda é uma troca de lados.</strong> Em 1958, a imagem do outro, <em>i(a)</em>, ficava à esquerda, e o eu (<em>m</em>), à direita. Em 1960, a imagem está à direita, no começo do atalho, e o eu à esquerda, no fim. A seta continua correndo da direita para a esquerda, mas agora parte da imagem e chega ao eu, e Lacan sublinha que o sentido é único.<span id="r39"></span><sup><a href="#n39">39</a></sup></p>
+<p>Lida assim, a troca diz algo forte. Antes, o eu ia buscar apoio na imagem. Agora é a imagem que vem primeiro, e o eu é o seu resultado. Lacan não comenta a mudança no texto; a leitura é nossa, mas o desenho a autoriza.</p>
+<p><strong>A terceira está nas extremidades.</strong> O sujeito barrado ($) passa da chegada para a partida, e no fim do percurso aparece o ideal do eu, I(A), formado pelo traço unário: um único significante, tomado como insígnia do poder do Outro, que marca o sujeito e o aliena numa primeira identificação.<span id="r40"></span><sup><a href="#n40">40</a></sup> É o que o Seminário 6 chamava de primeira assinatura.</p>
+<p>Com isso o sujeito vive num tempo peculiar. Só se anuncia como aquilo que <em>terá sido</em>, no futuro anterior. E conhecer-se é, para ele, também desconhecer-se. O eu, diz Lacan, completa-se não como [Eu] do discurso, mas como metonímia de sua significação.<span id="r41"></span><sup><a href="#n41">41</a></sup></p>
+<div class="neofito"><p><strong>Em palavras simples.</strong> Olhe uma fotografia sua de criança. Alguém diz: “essa cara é a do seu avô”. Você passa a ver o avô no retrato e, a partir daí, um pouco em si. A foto é a imagem. A frase é o traço vindo do Outro. O “eu” que você reconhece ali é o que ficou das duas coisas. Ele não estava antes, à espera da foto.</p></div>
+<h2 id="s18">14. A pergunta plantada no Outro</h2>
+<figure class="des" data-f="f10"><svg viewBox="-9.090909090909122 90.70744988487627 698.1818181818182 874.9940968122787" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafo 3"><defs><radialGradient id="gf10" cx="50%" cy="50%" r="72%"><stop offset="0" stop-color="#fffdf9"/><stop offset=".72" stop-color="#faf4e8"/><stop offset="1" stop-color="#f1e6d2"/></radialGradient><marker id="mf10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6B0F1A"/></marker></defs><rect x="-9.09" y="90.71" width="698.18" height="874.99" fill="#fffdf9" stroke="none" stroke-width="0.00"/><rect x="-7.28" y="92.52" width="694.55" height="871.36" fill="none" stroke="#6B0F1A" stroke-width="3.63"/><rect x="-4.76" y="95.04" width="689.52" height="866.34" fill="none" stroke="#c5a059" stroke-width="1.26"/><rect x="2.08" y="101.88" width="675.84" height="852.65" fill="url(#gf10)" stroke="#6B0F1A" stroke-width="2.09"/><rect x="8.36" y="108.16" width="663.27" height="840.09" fill="none" stroke="#c5a059" stroke-width="0.98"/><rect x="326.73" y="91.27" width="26.53" height="17.31" fill="#fffdf9"/><rect x="-2.49" y="-2.49" width="4.98" height="4.98" fill="#c5a059" transform="translate(340.00 95.59) rotate(45)"/><rect x="-2.49" y="-2.49" width="4.98" height="4.98" fill="#c5a059" transform="translate(340.00 104.25) rotate(45)"/><rect x="-2.49" y="-2.49" width="4.98" height="4.98" fill="#c5a059" transform="translate(335.67 99.92) rotate(45)"/><rect x="-2.49" y="-2.49" width="4.98" height="4.98" fill="#c5a059" transform="translate(344.33 99.92) rotate(45)"/><rect x="326.73" y="947.83" width="26.53" height="17.31" fill="#fffdf9"/><rect x="-2.49" y="-2.49" width="4.98" height="4.98" fill="#c5a059" transform="translate(340.00 952.16) rotate(45)"/><rect x="-2.49" y="-2.49" width="4.98" height="4.98" fill="#c5a059" transform="translate(340.00 960.81) rotate(45)"/><rect x="-2.49" y="-2.49" width="4.98" height="4.98" fill="#c5a059" transform="translate(335.67 956.49) rotate(45)"/><rect x="-2.49" y="-2.49" width="4.98" height="4.98" fill="#c5a059" transform="translate(344.33 956.49) rotate(45)"/><path d="M 132 600 L 255 535 Q 387 478 520 535 L 640 592" fill="none" stroke="#6B0F1A" stroke-width="2.2" marker-end="url(#mf10)"/><polygon points="-9,-7 -9,7 9,0" fill="#6B0F1A" transform="translate(392 506)"/><polygon points="-9,7 9,7 0,-10" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2" transform="translate(128 606) rotate(-62)"/><text x="40" y="578" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" text-anchor="start">Significante</text><text x="606" y="630" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" text-anchor="start">Voz</text><path d="M 458 818 L 505 565" fill="none" stroke="#6B0F1A" stroke-width="2.2" marker-end="url(#mf10)"/><circle cx="520" cy="535" r="31" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><text x="520" y="535" font-family="Times New Roman,Liberation Serif,serif" fill="#6B0F1A" font-weight="600" text-anchor="middle" dominant-baseline="central" font-size="21">A</text><path d="M 508 498 Q 390 370 272 496" fill="none" stroke="#6B0F1A" stroke-width="2.2" marker-end="url(#mf10)"/><circle cx="255" cy="535" r="31" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><text x="255" y="535" font-family="Times New Roman,Liberation Serif,serif" fill="#6B0F1A" font-weight="600" text-anchor="middle" dominant-baseline="central" font-size="21"><tspan font-style="italic">s</tspan>(A)</text><path d="M 262 565 L 312 838" fill="none" stroke="#6B0F1A" stroke-width="2.2" marker-end="url(#mf10)"/><text x="312" y="872" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" text-anchor="middle">I(A)</text><polygon points="-9,7 9,7 0,-10" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2" transform="translate(456 826) rotate(8)"/><text x="442" y="872" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" text-anchor="start">$</text><text x="520" y="690" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" text-anchor="start" font-style="italic">i(a)</text><text x="268" y="690" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" text-anchor="end" font-style="italic">m</text><path d="M 476 722 Q 478 686 450 684 L 345 684 Q 303 684 298 645 L 276 572" fill="none" stroke="#6B0F1A" stroke-width="2.2" marker-end="url(#mf10)"/><path d="M 536 508 C 600 400 610 270 520 212 C 420 150 210 170 196 330" fill="none" stroke="#6B0F1A" stroke-width="2.2" marker-end="url(#mf10)"/><path d="M 524 503 C 560 410 566 320 498 272 C 420 222 262 234 234 330" fill="none" stroke="#6B0F1A" stroke-width="2.2" marker-end="url(#mf10)"/><text x="370" y="212" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" text-anchor="middle" font-style="italic">Che vuoi?</text><text x="214" y="362" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" text-anchor="middle">($◊<tspan font-style="italic">a</tspan>)</text><text x="594" y="420" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" font-style="italic">d</text></svg><figcaption><strong>Desenho 11.</strong> Grafo 3. Do Outro (A) sobe o desejo (<em>d</em>), em forma de interrogação, na direção da fantasia ($ ◊ <em>a</em>). <span class="fonte">Redesenhado a partir dos <em>Escritos</em>, PDF 417.</span></figcaption></figure>
+<p>A interrogação já estava anunciada na lição de 19 de novembro de 1958. Em 1960, Lacan lhe reserva uma etapa inteira da construção e planta a pergunta no círculo do Outro, como um ponto de interrogação.<span id="r42"></span><sup><a href="#n42">42</a></sup></p>
+<p>O caminho até ela passa pela distinção que o Seminário 5 construiu com tanto trabalho: a necessidade, a demanda e, na margem em que uma se rasga da outra, o desejo. Essa margem dá vertigem, porque nela aparece o capricho do Outro, sua aparente onipotência. A lei vem pôr freio a isso.<span id="r43"></span><sup><a href="#n43">43</a></sup></p>
+<p>Mas a lei tem seu limite. Ninguém a garante do lado de fora. Não há Outro do Outro.<span id="r44"></span><sup><a href="#n44">44</a></sup></p>
+<p>A pergunta <em>Che vuoi?</em> é, então, a que melhor conduz o sujeito ao caminho do próprio desejo, desde que ele a retome, com a ajuda de um analista, sob a forma: o que ele quer de mim? Não “o que eu quero”, pergunta à qual o eu responde depressa demais. O desvio pelo Outro é o único caminho curto.</p>
+<h2 id="s19">15. Do gozo à castração</h2>
+<figure class="des" data-f="f11"><svg viewBox="-14.062447287819623 21.163392770670328 768.8881392045455 963.6065640680343" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafo completo"><defs><radialGradient id="gf11" cx="50%" cy="50%" r="72%"><stop offset="0" stop-color="#fffdf9"/><stop offset=".72" stop-color="#faf4e8"/><stop offset="1" stop-color="#f1e6d2"/></radialGradient><marker id="mf11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6B0F1A"/></marker></defs><rect x="-14.06" y="21.16" width="768.89" height="963.61" fill="#fffdf9" stroke="none" stroke-width="0.00"/><rect x="-12.06" y="23.16" width="764.89" height="959.61" fill="none" stroke="#6B0F1A" stroke-width="4.00"/><rect x="-9.30" y="25.93" width="759.35" height="954.07" fill="none" stroke="#c5a059" stroke-width="1.38"/><rect x="-1.76" y="33.47" width="744.28" height="939.00" fill="url(#gf11)" stroke="#6B0F1A" stroke-width="2.31"/><rect x="5.16" y="40.39" width="730.44" height="925.16" fill="none" stroke="#c5a059" stroke-width="1.08"/><rect x="355.77" y="21.78" width="29.22" height="19.07" fill="#fffdf9"/><rect x="-2.74" y="-2.74" width="5.48" height="5.48" fill="#c5a059" transform="translate(370.38 26.55) rotate(45)"/><rect x="-2.74" y="-2.74" width="5.48" height="5.48" fill="#c5a059" transform="translate(370.38 36.08) rotate(45)"/><rect x="-2.74" y="-2.74" width="5.48" height="5.48" fill="#c5a059" transform="translate(365.61 31.31) rotate(45)"/><rect x="-2.74" y="-2.74" width="5.48" height="5.48" fill="#c5a059" transform="translate(375.15 31.31) rotate(45)"/><rect x="355.77" y="965.09" width="29.22" height="19.07" fill="#fffdf9"/><rect x="-2.74" y="-2.74" width="5.48" height="5.48" fill="#c5a059" transform="translate(370.38 969.85) rotate(45)"/><rect x="-2.74" y="-2.74" width="5.48" height="5.48" fill="#c5a059" transform="translate(370.38 979.39) rotate(45)"/><rect x="-2.74" y="-2.74" width="5.48" height="5.48" fill="#c5a059" transform="translate(365.61 974.62) rotate(45)"/><rect x="-2.74" y="-2.74" width="5.48" height="5.48" fill="#c5a059" transform="translate(375.15 974.62) rotate(45)"/><path d="M 132 600 L 255 535 Q 387 478 520 535 L 640 592" fill="none" stroke="#6B0F1A" stroke-width="2.2" marker-end="url(#mf11)"/><polygon points="-9,-7 -9,7 9,0" fill="#6B0F1A" transform="translate(392 506)"/><polygon points="-9,7 9,7 0,-10" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2" transform="translate(128 606) rotate(-62)"/><text x="40" y="578" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" text-anchor="start">Significante</text><text x="606" y="630" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" text-anchor="start">Voz</text><path d="M 458 818 L 505 565" fill="none" stroke="#6B0F1A" stroke-width="2.2" marker-end="url(#mf11)"/><circle cx="520" cy="535" r="31" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><text x="520" y="535" font-family="Times New Roman,Liberation Serif,serif" fill="#6B0F1A" font-weight="600" text-anchor="middle" dominant-baseline="central" font-size="21">A</text><path d="M 508 498 Q 390 370 272 496" fill="none" stroke="#6B0F1A" stroke-width="2.2" marker-end="url(#mf11)"/><circle cx="255" cy="535" r="31" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><text x="255" y="535" font-family="Times New Roman,Liberation Serif,serif" fill="#6B0F1A" font-weight="600" text-anchor="middle" dominant-baseline="central" font-size="21"><tspan font-style="italic">s</tspan>(A)</text><path d="M 262 565 L 312 838" fill="none" stroke="#6B0F1A" stroke-width="2.2" marker-end="url(#mf11)"/><text x="312" y="872" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" text-anchor="middle">I(A)</text><polygon points="-9,7 9,7 0,-10" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2" transform="translate(456 826) rotate(8)"/><text x="442" y="872" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" text-anchor="start">$</text><text x="520" y="690" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" text-anchor="start" font-style="italic">i(a)</text><text x="268" y="690" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" text-anchor="end" font-style="italic">m</text><path d="M 476 722 Q 478 686 450 684 L 345 684 Q 303 684 298 645 L 276 572" fill="none" stroke="#6B0F1A" stroke-width="2.2" marker-end="url(#mf11)"/><path d="M 532 503 L 560 382" fill="none" stroke="#6B0F1A" stroke-width="2.2"/><text x="584" y="384" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" text-anchor="start" font-style="italic">d</text><text x="160" y="384" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" text-anchor="middle" font-style="italic">($◊a)</text><path d="M 560 382 L 574 290" fill="none" stroke="#6B0F1A" stroke-width="2.2"/><path d="M 556 380 L 262 380" fill="none" stroke="#6B0F1A" stroke-width="2.2"/><path d="M 250 502 L 222 292" fill="none" stroke="#6B0F1A" stroke-width="2.2" marker-end="url(#mf11)"/><path d="M 236 296 L 264 502" fill="none" stroke="#6B0F1A" stroke-width="2.2" marker-end="url(#mf11)"/><circle cx="570" cy="252" r="34" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><text x="570" y="252" font-family="Times New Roman,Liberation Serif,serif" fill="#6B0F1A" font-weight="600" text-anchor="middle" dominant-baseline="central" font-size="18">($◊D)</text><circle cx="215" cy="256" r="34" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2"/><text x="215" y="256" font-family="Times New Roman,Liberation Serif,serif" fill="#6B0F1A" font-weight="600" text-anchor="middle" dominant-baseline="central" font-size="21">S(Ⱥ)</text><path d="M 249 236 Q 390 176 536 228" fill="none" stroke="#6B0F1A" stroke-width="2.2" marker-end="url(#mf11)"/><path d="M 548 218 Q 390 40 224 218" fill="none" stroke="#6B0F1A" stroke-width="2.2" marker-end="url(#mf11)"/><path d="M 126 342 L 186 292" fill="none" stroke="#6B0F1A" stroke-width="2.2"/><polygon points="-9,7 9,7 0,-10" fill="#fcf9f2" stroke="#6B0F1A" stroke-width="2" transform="translate(122 348) rotate(-40)"/><text x="58" y="318" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" text-anchor="start">Gozo</text><path d="M 600 272 L 692 352" fill="none" stroke="#6B0F1A" stroke-width="2.2" marker-end="url(#mf11)"/><text x="618" y="384" font-family="Times New Roman,Liberation Serif,serif" fill="#231f20" font-size="21" text-anchor="start">Castração</text></svg><figcaption><strong>Desenho 12.</strong> O grafo completo. No alto, a linha que vai do gozo à castração, passando pelo significante da falta no Outro, S(Ⱥ), e pela pulsão ($ ◊ D). <span class="fonte">Redesenhado a partir dos <em>Escritos</em>, PDF 418.</span></figcaption></figure>
+<p>Aqui está o andar que vimos nascer em maio de 1958. As quatro letras são as mesmas. Os nomes amadureceram.</p>
+<p>À direita, $ ◊ D era o sujeito em relação com a demanda e, no Seminário 6, o código do andar de cima. Agora se chama pulsão. É o que resta da demanda quando o sujeito se apaga nela: fica o corte, que se apoia nas bordas do corpo, lábios, margem do ânus, fenda das pálpebras, e que recorta objetos sem imagem no espelho, entre os quais Lacan inclui o olhar e a voz.<span id="r45"></span><sup><a href="#n45">45</a></sup></p>
+<p>À esquerda, S(Ⱥ) era, em 1958, o significante de que o Outro está marcado pelo significante. Em 1960, lê-se: significante de uma falta no Outro. O tesouro não tem como garantir a si mesmo. No ponto em que o sujeito espera a última palavra sobre o que é, encontra um significante que falta, e que nenhum outro substitui.<span id="r46"></span><sup><a href="#n46">46</a></sup></p>
+<p>No meio, a homologia de 1958 virou regra. O desejo se regula pela fantasia assim como o eu se regula pela imagem do corpo.<span id="r47"></span><sup><a href="#n47">47</a></sup></p>
+<p>E a linha inteira mudou de extremos. No pequeno desenho de 11 de junho, ela ia do falo (Φ) ao delta (Δ). Agora entra pelo gozo e sai pela castração. O falo não desapareceu: é o significante do gozo.<span id="r48"></span><sup><a href="#n48">48</a></sup> Mas o que o desenho põe à vista é o preço. O gozo está vedado a quem fala, e não é a lei que o proíbe em primeiro lugar. A lei apenas faz, de uma barreira quase natural, um sujeito barrado.<span id="r49"></span><sup><a href="#n49">49</a></sup></p>
+<p>O complexo de castração, que Freud descobriu e que tantos preferiram contornar, é para Lacan a mola da subversão do sujeito.<span id="r50"></span><sup><a href="#n50">50</a></sup> O texto termina com ele, numa frase que é também uma leitura do percurso todo: “A castração significa que é preciso que o gozo seja recusado, para que possa ser atingido na escala invertida da Lei do desejo”.<span id="r51"></span><sup><a href="#n51">51</a></sup></p>
+<p class="escr"><strong>Os conceitos em sua última forma</strong></p>
+<div class="cnome"><p>Significante</p></div><div class="cfrase"><p>“é aquilo que representa o sujeito para outro significante” (PDF 419)</p></div>
+<div class="cnome"><p>O Outro barrado</p></div><div class="cfrase"><p>“não há Outro do Outro” (PDF 416)</p></div>
+<div class="cnome"><p>Pulsão</p></div><div class="cfrase"><p>“é o que advém da demanda quando o sujeito aí desvanece” (PDF 418)</p></div>
+<div class="cnome"><p>Fantasia</p></div><div class="cfrase"><p>“o desejo é regulado a partir da fantasia” (PDF 418)</p></div>
+<h1 id="s20">O que o desenho aprendeu</h1>
+<div class="subt"><p>De 1957 a 1960</p></div>
+<p>Posto lado a lado, o percurso mostra o que ficou e o que se deslocou.</p>
+<table><thead><tr><th>O desenho</th><th>Seminário 5 (1957–58)</th><th>Seminário 6 (1958–59)</th><th><em>Escritos</em> (1960)</th></tr></thead><tbody><tr><td>O Outro (A)</td><td>Lugar do código; também “tesouro do significante”</td><td>Lugar do código, tesouro da língua</td><td>Tesouro do significante, distinto do código</td></tr><tr><td>Partida do vetor</td><td>Delta (Δ), ligado à necessidade</td><td>O Isso (<em>Ça</em>) no primeiro esquema; depois, Δ</td><td>Δ no Grafo 1; sujeito barrado ($) a partir do Grafo 2</td></tr><tr><td>Chegada do vetor</td><td>Ideal do eu (I), nas fórmulas</td><td>Primeira identificação (I)</td><td>$ no Grafo 1; ideal do eu, I(A), a partir do Grafo 2</td></tr><tr><td>Eu e imagem</td><td><em>i(a)</em> à esquerda, <em>m</em> à direita</td><td>A mesma posição</td><td><em>i(a)</em> à direita, <em>m</em> à esquerda</td></tr><tr><td>$ ◊ D</td><td>Sujeito em relação com a demanda</td><td>Código do andar de cima</td><td>Pulsão</td></tr><tr><td>S(Ⱥ)</td><td>O Outro marcado pelo significante; mensagem possível</td><td>Resposta ao <em>Che vuoi?</em></td><td>Significante de uma falta no Outro</td></tr><tr><td>Linha de cima</td><td>Do falo (Φ) ao delta (Δ)</td><td>Discurso do sujeito enquanto <em>je</em></td><td>Do gozo à castração</td></tr></tbody></table>
+<p>Três perguntas permanecem. O grafo não as fecha.</p>
+<p>Se a mensagem do alto, S(Ⱥ), é apenas possível, o que decide que ela se produza numa análise? Em 1958, Lacan liga isso à abstenção do analista. Em 1960, ao desejo dele. São a mesma resposta?</p>
+<p>Se a ordem dos três esquemas é lógica, e não cronológica, que lugar resta para a infância, da qual todos os exemplos são tirados?</p>
+<p>E se o Outro não tem garantia, de onde vem a força da pergunta que ele nos faz? Talvez o grafo inteiro tenha sido desenhado para sustentar essa última questão, sem oferecer a ela o descanso de uma resposta. O gancho sobe, cruza, volta. O sentido chega sempre um pouco depois. Foi assim com a piada do calista, em novembro de 1957, e continua a ser assim cada vez que alguém toma a palavra sem saber ao certo o que vai dizer.</p>
+<h1 id="s21">Referências</h1>
+<p class="ref">LACAN, Jacques. <em>Escritos</em>. Tradução de Vera Ribeiro. Rio de Janeiro: Jorge Zahar, 1998. “Subversão do sujeito e dialética do desejo no inconsciente freudiano”, PDF 406–424.</p>
+<p class="ref">LACAN, Jacques. <em>Les formations de l’inconscient</em>. Seminário 5, 1957–1958. Estenotipias, versão J.L. École lacanienne de psychanalyse. Sessões de 14 e 21 de maio, 4 e 11 de junho de 1958. Disponível em: <a href="https://ecole-lacanienne.net/bibliolacan/stenotypies-version-j-l-et-non-j-l/">https://ecole-lacanienne.net/bibliolacan/stenotypies-version-j-l-et-non-j-l/</a></p>
+<p class="ref">LACAN, Jacques. <em>The formations of the unconscious</em>. Seminário 5, 1957–1958. Tradução inglesa de Cormac Gallagher, a partir de transcrições francesas. Lacan in Ireland, 382 p.</p>
+<p class="ref">LACAN, Jacques. <em>Le désir et son interprétation</em>. Seminário 6, 1958–1959. Estenotipias, versão J.L. École lacanienne de psychanalyse. Sessões de 12 e 19 de novembro de 1958. Disponível em: <a href="https://ecole-lacanienne.net/bibliolacan/stenotypies-version-j-l-et-non-j-l/">https://ecole-lacanienne.net/bibliolacan/stenotypies-version-j-l-et-non-j-l/</a></p>
+<p class="ref">FREUD, Sigmund. <em>O chiste e sua relação com o inconsciente</em> (1905) e <em>Inibição, sintoma e angústia</em> (1926), citados por Lacan nas sessões indicadas.</p>
+<p>As páginas indicadas são as dos arquivos PDF. Nos seminários, os números seguem a transcrição inglesa, salvo quando a nota indica a estenotipia francesa. As passagens dos seminários estão parafraseadas em português; entre aspas, só os <em>Escritos</em>.</p>
+<h1 id="s22">Notas</h1>
+<div class="nota"><p><span id="n1">1</span> Seminário 5, sessão de 6 de novembro de 1957, transcrição inglesa, PDF 7. <a href="#r1">↑</a></p></div>
+<div class="nota"><p><span id="n2">2</span> Seminário 5, 6 de novembro de 1957, PDF 8. <a href="#r2">↑</a></p></div>
+<div class="nota"><p><span id="n3">3</span> Seminário 5, 6 de novembro de 1957, PDF 7. <a href="#r3">↑</a></p></div>
+<div class="nota"><p><span id="n4">4</span> Seminário 5, 6 de novembro de 1957, PDF 13–14. <a href="#r4">↑</a></p></div>
+<div class="nota"><p><span id="n5">5</span> Seminário 5, 6 de novembro de 1957, PDF 14. <a href="#r5">↑</a></p></div>
+<div class="nota"><p><span id="n6">6</span> Seminário 5, 18 de dezembro de 1957, PDF 87–90. <a href="#r6">↑</a></p></div>
+<div class="nota"><p><span id="n7">7</span> Seminário 5, 8 de janeiro de 1958, PDF 106. A comparação com a luz é nossa; a ideia de refração é de Lacan. <a href="#r7">↑</a></p></div>
+<div class="nota"><p><span id="n8">8</span> Seminário 5, 26 de março de 1958, PDF 229. <a href="#r8">↑</a></p></div>
+<div class="nota"><p><span id="n9">9</span> Seminário 5, 7 de maio de 1958, PDF 274. <a href="#r9">↑</a></p></div>
+<div class="nota"><p><span id="n10">10</span> Seminário 5, 26 de março de 1958, PDF 233. <a href="#r10">↑</a></p></div>
+<div class="nota"><p><span id="n11">11</span> Seminário 5, 23 de abril de 1958, PDF 263–264. <a href="#r11">↑</a></p></div>
+<div class="nota"><p><span id="n12">12</span> Seminário 5, 14 de maio de 1958, PDF 14 da estenotipia francesa; PDF 290 da transcrição inglesa. <a href="#r12">↑</a></p></div>
+<div class="nota"><p><span id="n13">13</span> Seminário 5, 21 de maio de 1958, PDF 10–11 da estenotipia francesa; PDF 302–304 da transcrição inglesa. <a href="#r13">↑</a></p></div>
+<div class="nota"><p><span id="n14">14</span> Seminário 5, 4 de junho de 1958, PDF 313 da transcrição inglesa. <a href="#r14">↑</a></p></div>
+<div class="nota"><p><span id="n15">15</span> Seminário 5, 4 de junho de 1958, PDF 316–318. <a href="#r15">↑</a></p></div>
+<div class="nota"><p><span id="n16">16</span> Seminário 5, 11 de junho de 1958, PDF 325–326 da transcrição inglesa. <a href="#r16">↑</a></p></div>
+<div class="nota"><p><span id="n17">17</span> Seminário 5, 11 de junho de 1958, PDF 4–5 da estenotipia francesa; PDF 326 da transcrição inglesa. <a href="#r17">↑</a></p></div>
+<div class="nota"><p><span id="n18">18</span> Seminário 5, 18 de junho de 1958, PDF 342–343 da transcrição inglesa. A conclusão sobre o desejo é nossa. <a href="#r18">↑</a></p></div>
+<div class="nota"><p><span id="n19">19</span> Seminário 6, 12 de novembro de 1958, PDF 18 da estenotipia francesa. <a href="#r19">↑</a></p></div>
+<div class="nota"><p><span id="n20">20</span> Seminário 6, 12 de novembro de 1958, PDF 19–21. <a href="#r20">↑</a></p></div>
+<div class="nota"><p><span id="n21">21</span> Seminário 6, 12 de novembro de 1958, PDF 22–23. <a href="#r21">↑</a></p></div>
+<div class="nota"><p><span id="n22">22</span> Seminário 6, 12 de novembro de 1958, PDF 25. <a href="#r22">↑</a></p></div>
+<div class="nota"><p><span id="n23">23</span> Seminário 6, 12 de novembro de 1958, PDF 27. <a href="#r23">↑</a></p></div>
+<div class="nota"><p><span id="n24">24</span> Seminário 6, 12 de novembro de 1958, PDF 28. <a href="#r24">↑</a></p></div>
+<div class="nota"><p><span id="n25">25</span> Seminário 6, 12 de novembro de 1958, PDF 29–30. <a href="#r25">↑</a></p></div>
+<div class="nota"><p><span id="n26">26</span> Seminário 6, 12 de novembro de 1958, PDF 30–31. <a href="#r26">↑</a></p></div>
+<div class="nota"><p><span id="n27">27</span> Seminário 6, 19 de novembro de 1958, PDF 3 da estenotipia francesa. <a href="#r27">↑</a></p></div>
+<div class="nota"><p><span id="n28">28</span> Seminário 6, 19 de novembro de 1958, PDF 4. O exemplo do “bom dia” é nosso. <a href="#r28">↑</a></p></div>
+<div class="nota"><p><span id="n29">29</span> Seminário 6, 19 de novembro de 1958, PDF 5 e 12–13. <a href="#r29">↑</a></p></div>
+<div class="nota"><p><span id="n30">30</span> Seminário 6, 19 de novembro de 1958, PDF 13–15. <a href="#r30">↑</a></p></div>
+<div class="nota"><p><span id="n31">31</span> Seminário 6, 12 de novembro de 1958, PDF 23. <a href="#r31">↑</a></p></div>
+<div class="nota"><p><span id="n32">32</span> Seminário 6, 19 de novembro de 1958, PDF 17–18. <a href="#r32">↑</a></p></div>
+<div class="nota"><p><span id="n33">33</span> Seminário 6, 19 de novembro de 1958, PDF 19–22. <a href="#r33">↑</a></p></div>
+<div class="nota"><p><span id="n34">34</span> Seminário 6, 19 de novembro de 1958, PDF 22. <a href="#r34">↑</a></p></div>
+<div class="nota"><p><span id="n35">35</span> Seminário 6, 19 de novembro de 1958, PDF 23–24. <a href="#r35">↑</a></p></div>
+<div class="nota"><p><span id="n36">36</span> <em>Escritos</em>, PDF 406. <a href="#r36">↑</a></p></div>
+<div class="nota"><p><span id="n37">37</span> <em>Escritos</em>, PDF 413. <a href="#r37">↑</a></p></div>
+<div class="nota"><p><span id="n38">38</span> <em>Escritos</em>, PDF 413. <a href="#r38">↑</a></p></div>
+<div class="nota"><p><span id="n39">39</span> <em>Escritos</em>, PDF 414–415. A comparação com os desenhos de 1958 é nossa. <a href="#r39">↑</a></p></div>
+<div class="nota"><p><span id="n40">40</span> <em>Escritos</em>, PDF 414. <a href="#r40">↑</a></p></div>
+<div class="nota"><p><span id="n41">41</span> <em>Escritos</em>, PDF 414–415. <a href="#r41">↑</a></p></div>
+<div class="nota"><p><span id="n42">42</span> <em>Escritos</em>, PDF 418. <a href="#r42">↑</a></p></div>
+<div class="nota"><p><span id="n43">43</span> <em>Escritos</em>, PDF 417. <a href="#r43">↑</a></p></div>
+<div class="nota"><p><span id="n44">44</span> <em>Escritos</em>, PDF 416. <a href="#r44">↑</a></p></div>
+<div class="nota"><p><span id="n45">45</span> <em>Escritos</em>, PDF 418–419. <a href="#r45">↑</a></p></div>
+<div class="nota"><p><span id="n46">46</span> <em>Escritos</em>, PDF 419. <a href="#r46">↑</a></p></div>
+<div class="nota"><p><span id="n47">47</span> <em>Escritos</em>, PDF 418. <a href="#r47">↑</a></p></div>
+<div class="nota"><p><span id="n48">48</span> <em>Escritos</em>, PDF 422. <a href="#r48">↑</a></p></div>
+<div class="nota"><p><span id="n49">49</span> <em>Escritos</em>, PDF 421. <a href="#r49">↑</a></p></div>
+<div class="nota"><p><span id="n50">50</span> <em>Escritos</em>, PDF 420. <a href="#r50">↑</a></p></div>
+<div class="nota"><p><span id="n51">51</span> <em>Escritos</em>, PDF 423. <a href="#r51">↑</a></p></div></div>
+    <p style="text-align:center;margin:2em 0 1em"><a href="#topo" style="color:var(--bordo)">↑ Voltar ao grafo</a></p>
+
+
+    <footer class="assinatura">
+      Curadoria teórica: Antonio Leopoldo Meira • Arquitetura de conhecimento: Modelos de Linguagem de Larga Escala (Claude Sonnet, Anthropic) • CNPq, Portaria nº 2664/2026 • Edição unificada para estudo e leitura introdutória • Salvador, Bahia
+    </footer>
+  </section>
+
+  <p style="text-align:center"><a href="https://leopoldomeira.com.br/grafo-do-desejo/">Versão de referência · leopoldomeira.com.br/grafo-do-desejo/</a></p>
+
+</div>
+
+<script>
+const PASSOS = [
+  { t: "Cadeia significante (Significante → Voz)", f: "Cadeia significante (Significante → Voz)", d: "A cadeia corre da esquerda para a direita. O ponto de basta detém o deslizamento da significação (<i>Escritos</i>, PDF 413)." },
+  { t: "Sujeito mítico da necessidade (Δ), a partida do vetor", f: "Sujeito mítico da necessidade, a partida do vetor", d: "Embaixo, à direita, fica o ponto de onde o vetor parte (PDF 413)." },
+  { t: "O vetor sobe e cruza a cadeia", f: "O vetor sobe e cruza a cadeia", d: "O vetor atravessa a cadeia em sentido retrógrado, em dois pontos. São os lugares do grande Outro <span class=\"sim\">(A)</span> e do significado do Outro<span class=\"sim\">, s(A)</span> (PDF 413)." },
+  { t: "Grande Outro (A)", f: "Grande Outro", d: "À direita, o primeiro cruzamento: o lugar do tesouro do significante (PDF 413)." },
+  { t: "O retorno do grande Outro (A) ao significado do Outro, s(A)", f: "O retorno do grande Outro ao significado do Outro", d: "O vetor volta ao segundo cruzamento. É o efeito retroativo: o último termo sela o sentido dos anteriores (PDF 413)." },
+  { t: "Significado do Outro, s(A)", f: "Significado do Outro", d: "À esquerda, o segundo cruzamento: a pontuação da frase (PDF 413)." },
+  { t: "Grafo 1: o vetor termina no sujeito barrado ($)", f: "Grafo 1: o vetor termina no sujeito barrado", d: "O vetor desce até a esquerda. Está pronta a célula elementar do grafo (PDF 412–413)." },
+  { t: "Grafo 2: na chegada, o ideal do eu, I(A); na partida, o sujeito barrado ($)", f: "Grafo 2: na chegada, o ideal do eu; na partida, o sujeito barrado", d: "O sujeito barrado <span class=\"sim\">($)</span> passa à direita e toma o lugar do sujeito mítico <span class=\"sim\">(Δ)</span>. À esquerda, na chegada, entra o ideal do eu<span class=\"sim\">, I(A)</span> (PDF 414)." },
+  { t: "Eu ideal, i(a)", f: "Eu ideal", d: "Entra na vertical da direita, que sobe até o grande Outro <span class=\"sim\">(A)</span> (PDF 414)." },
+  { t: "Eu, moi (m)", f: "Eu, moi", d: "Entra na vertical da esquerda, entre o ideal do eu<span class=\"sim\">, I(A)</span>, e o significado do Outro<span class=\"sim\">, s(A)</span> (PDF 414)." },
+  { t: "O vetor imaginário: do eu ideal, i(a), ao eu (m)", f: "O vetor imaginário: do eu ideal ao eu", d: "A linha corre da direita para a esquerda, em sentido único. Completa-se o andar inferior (PDF 414–415)." },
+  { t: "O desejo (d) sobe do grande Outro (A)", f: "O desejo sobe do grande Outro", d: "Começa o andar superior (PDF 417)." },
+  { t: "Che vuoi?", f: "Che vuoi?", d: "“Que quer você?” A pergunta do Outro se desenha como um ponto de interrogação plantado no círculo do grande Outro <span class=\"sim\">(A)</span> (PDF 417–418)." },
+  { t: "Fantasia ($◊a)", f: "Fantasia", d: "O vetor chega à fantasia, à esquerda. É a partir dela que o desejo se regula (PDF 417–418)." },
+  { t: "O patamar superposto", f: "O patamar superposto", d: "Sobem duas verticais, a do desejo <span class=\"sim\">(d)</span>, à direita, e a da fantasia <span class=\"sim\">($◊a)</span>, à esquerda, ligadas por uma linha (PDF 418)." },
+  { t: "Pulsão ($◊D)", f: "Pulsão", d: "Entra à direita, no lugar homólogo ao do grande Outro <span class=\"sim\">(A)</span> (PDF 418)." },
+  { t: "Significante da falta no Outro, S(Ⱥ)", f: "Significante da falta no Outro", d: "Entra à esquerda, no lugar homólogo ao do significado do Outro<span class=\"sim\">, s(A)</span> (PDF 418–419)." },
+  { t: "A cadeia superior", f: "A cadeia superior", d: "Como no andar de baixo, a cadeia corre da esquerda para a direita, do significante da falta no Outro<span class=\"sim\">, S(Ⱥ)</span>, à pulsão <span class=\"sim\">($◊D)</span> (PDF 418)." },
+  { t: "O retorno superior", f: "O retorno superior", d: "Da pulsão <span class=\"sim\">($◊D)</span>, um arco volta ao significante da falta no Outro<span class=\"sim\">, S(Ⱥ)</span> (PDF 418)." },
+  { t: "Gozo e Castração: o grafo completo", f: "Gozo e Castração: o grafo completo", d: "O Gozo entra à esquerda e a Castração sai à direita. Lacan faz do gozo o lugar cuja falta torna o Outro inconsistente, e do complexo de castração a mola da subversão do sujeito (PDF 418 e 420)." }
+];
+
+let atual = 0;
+let timerAuto = null;
+let autoNarrar = true;
+let noteSize = 1.08;
+
+const banner = document.getElementById('bannerPasso');
+const meta = document.getElementById('metaPasso');
+const texto = document.getElementById('textoPasso');
+const statusVoz = document.getElementById('statusVoz');
+const btnAnt = document.getElementById('btnAnt');
+const btnProx = document.getElementById('btnProx');
+const btnAuto = document.getElementById('btnAuto');
+const btnVoz = document.getElementById('btnVoz');
+const btnReset = document.getElementById('btnReset');
+const pilulasEl = document.getElementById('pilulas');
+
+PASSOS.forEach((_, idx) => {
+  const b = document.createElement('button');
+  b.className = 'pilula';
+  b.textContent = idx + 1;
+  b.addEventListener('click', () => { pararAuto(); irPara(idx + 1); });
+  pilulasEl.appendChild(b);
+});
+
+function paraFala(t) {
+  t = t.replace(/<span class="sim">.*?<\/span>/g, '').replace(/<[^>]+>/g, '');
+  t = t.replace(/\s+([,.;:?!])/g, '$1').replace(/ {2,}/g, ' ');
+  t = t.replace(/\s*\((?:Escritos, )?PDF[^)]*\)/g, '');
+  t = t.replace(/Che vuoi\?/g, ' ⟦CHE⟧ ');
+  t = t.replace(/Significante → Voz/g, 'do significante à voz').replace(/i\(a\) → m/g, 'do eu ideal ao eu');
+  t = t.replace(/\s*→\s*/g, ' para ');
+  t = t.replace(/Δ·\$/g, 'de delta ao sujeito barrado').replace(/Δ/g, 'delta');
+  t = t.replace(/(?<![\p{L}])moi(?![\p{L}])/gu, 'moá');
+  t = t.replace(/vetor d(?![\p{L}])/gu, 'vetor do desejo');
+  const contr = { de: { o: 'do', a: 'da' }, a: { o: 'ao', a: 'à' }, em: { o: 'no', a: 'na' }, 'até': { o: 'até o', a: 'até a' },
+                  para: { o: 'para o', a: 'para a' }, por: { o: 'pelo', a: 'pela' }, do: { o: 'do', a: 'da' }, da: { o: 'do', a: 'da' } };
+  const artigos = ['pergunta','fantasia','frase','linha','falta','cadeia','submissão','barra'];
+  const S = [
+    ['\\$·I\\(A\\)', 'o', 'vetor do sujeito barrado ao ideal do eu'],
+    ['s\\(A\\)·A', 'o', 'vetor da significação ao grande Outro'],
+    ['\\(\\$◊D\\)', 'a', 'pulsão'], ['\\(\\$◊a\\)', 'a', 'fantasia'],
+    ['S\\(Ⱥ\\)', 'o', 'significante da falta no Outro'],
+    ['s\\(A\\)', 'a', 'significação'], ['I\\(A\\)', 'o', 'ideal do eu'], ['i\\(a\\)', 'o', 'eu ideal'],
+    ['\\$', 'o', 'sujeito barrado'], ['Ⱥ', 'o', 'Outro barrado'],
+    ['(?<![\\p{L}])m(?![\\p{L}])', 'o', 'eu'], ['(?<![\\p{L}])d(?![\\p{L}])', 'o', 'desejo'],
+    ['(?<![\\p{L}])A(?![\\p{L}])', 'o', 'grande Outro']
+  ];
+  S.forEach(([src, art, txt]) => {
+    const re = new RegExp('(^|[^\\p{L}])(?:(de|De|a|em|Em|até|para|Para|por|do|Do|da|Da|o|O|os)\\s+)?(' + src + ')', 'gu');
+    t = t.replace(re, (m, pre, p, sym, ...r) => {
+      const str = r[r.length - 1], off = r[r.length - 2];
+      if (src.indexOf('A(?!') > -1) {
+        const nx = (str.slice(off + m.length).match(/^\s*([a-zà-ú]+)/i) || [])[1];
+        if (nx && artigos.includes(nx.toLowerCase())) return m;
+      }
+      if (!p || p === 'o' || p === 'O' || p === 'os') return pre + art + ' ' + txt;
+      const c = contr[p.toLowerCase()][art];
+      return pre + (p[0] === p[0].toUpperCase() ? c[0].toUpperCase() + c.slice(1) : c) + ' ' + txt;
+    });
+  });
+  ['o eu ideal','a imagem especular','o eu','a pulsão','a fantasia','a significação','o desejo','o ideal do eu'].forEach(M => {
+    t = t.replace(new RegExp('(' + M + ')(?:[,:]|\\s)+\\1', 'gi'), '$1');
+  });
+  return t;
+}
+let vozPt = null;
+function escolherVoz() {
+  if (!('speechSynthesis' in window)) return null;
+  const vs = window.speechSynthesis.getVoices() || [];
+  const pt = vs.filter(v => /^pt([-_]|$)/i.test(v.lang));
+  return pt.find(v => /pt[-_]BR/i.test(v.lang) && v.localService) || pt.find(v => /pt[-_]BR/i.test(v.lang)) || pt[0] || null;
+}
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => { vozPt = escolherVoz(); };
+  vozPt = escolherVoz();
+}
+let fila = 0;
+let aoTerminar = null;
+function fimFala(meu) { if (meu === fila && aoTerminar) { const f = aoTerminar; aoTerminar = null; f(); } }
+function falar(msg) {
+  if (!autoNarrar) return;
+  msg = paraFala(msg);
+  if (!('speechSynthesis' in window)) { statusVoz.textContent = 'Voz: este navegador não tem síntese de voz'; return; }
+  const synth = window.speechSynthesis;
+  synth.cancel();
+  aoTerminar = aoTerminar;
+  const meu = ++fila;
+  vozPt = escolherVoz() || vozPt;
+  const frases = txt => {
+    const out = [];
+    (txt.match(/[^.!?]+(?:[.!?]+["”)]*|$)/g) || []).forEach(f => {
+      f = f.trim(); if (!/\p{L}/u.test(f)) return;
+      if (f.length <= 230) { out.push(f); return; }
+      let cur = '';
+      f.split(/(?<=[,;:])\s+/).forEach(c => { if ((cur + ' ' + c).length > 230 && cur) { out.push(cur.trim()); cur = c; } else cur += ' ' + c; });
+      if (cur.trim()) out.push(cur.trim());
+    });
+    return out;
+  };
+  const partes = msg.split(/(⟦CHE⟧)/).flatMap(seg => seg === '⟦CHE⟧' ? [seg] : frases(seg));
+  let i = 0, cheDito = false;
+  const proxima = () => {
+    if (meu !== fila || i >= partes.length) { if (meu === fila) { statusVoz.textContent = 'Voz: pronta'; fimFala(meu); } return; }
+    const trecho = partes[i++];
+    let u;
+    if (trecho === '⟦CHE⟧') {
+      const vi = (synth.getVoices() || []).find(v => /^it([-_]|$)/i.test(v.lang));
+      if (!vi && cheDito) { proxima(); return; }
+      cheDito = true;
+      u = new SpeechSynthesisUtterance(vi ? 'Che vuoi?' : 'que queres?');
+      u.lang = vi ? 'it-IT' : 'pt-BR'; u.rate = 0.9;
+      if (vi) u.voice = vi; else if (vozPt) u.voice = vozPt;
+    } else {
+      u = new SpeechSynthesisUtterance(trecho);
+      u.lang = 'pt-BR'; u.rate = 0.98;
+      if (vozPt) u.voice = vozPt;
+    }
+    u.onstart = () => { statusVoz.textContent = 'Voz: narrando' + (vozPt ? ' (' + vozPt.name + ')' : ''); };
+    u.onend = proxima;
+    u.onerror = (e) => { if (e.error === 'interrupted' || e.error === 'canceled') return; fimFala(meu); statusVoz.textContent = 'Voz: falhou (' + e.error + '). Clique em Próximo Passo de novo.'; };
+    synth.speak(u);
+  };
+  setTimeout(proxima, 150);
+  setTimeout(() => { if (meu === fila && !synth.speaking && !synth.pending) fimFala(meu); statusVoz.textContent = 'Voz: sem som — verifique o volume do navegador e se há voz em português instalada'; }, 1800);
+}
+
+function renderizar() {
+  for (let i = 1; i <= 20; i++) {
+    const g = document.getElementById('st' + i);
+    if (g) g.classList.toggle('visible', i <= atual);
+  }
+  document.querySelectorAll('[data-until]').forEach(el => {
+    const lim = Number(el.getAttribute('data-until'));
+    el.style.opacity = atual > lim ? '0' : '';
+    el.style.pointerEvents = atual > lim ? 'none' : '';
+  });
+  document.querySelectorAll('.pilula').forEach((p, idx) => {
+    p.classList.toggle('ativa', idx + 1 === atual);
+  });
+
+  btnAnt.disabled = atual === 0;
+  btnProx.disabled = atual === 20;
+
+  if (atual === 0) {
+    banner.textContent = 'Início (0/20) — Quadro vazio pronto para a construção';
+    meta.textContent = 'Roteiro interativo • Preparação';
+    texto.innerHTML = '<strong>Abertura:</strong> Clique em <em>Próximo Passo</em> ou em <em>Iniciar Automático</em> para acompanhar a construção.';
+  } else {
+    const p = PASSOS[atual - 1];
+    banner.textContent = `${atual}/20 — ${p.t}`;
+    meta.textContent = `Passo ${atual} de 20`;
+    texto.innerHTML = `<strong>${p.t}:</strong> ${p.d}`;
+    falar(`${p.f}${/[?!.]$/.test(p.f) ? '' : '.'} ${p.d}`);
+  }
+}
+
+function irPara(n) {
+  atual = Math.max(0, Math.min(20, n));
+  renderizar();
+}
+
+function pararAuto() {
+  if (timerAuto) {
+    clearTimeout(timerAuto);
+    timerAuto = null;
+    aoTerminar = null;
+    btnAuto.textContent = '▶ Iniciar Automático';
+  }
+}
+
+btnProx.addEventListener('click', () => { pararAuto(); irPara(atual + 1); });
+btnAnt.addEventListener('click', () => { pararAuto(); irPara(atual - 1); });
+btnReset.addEventListener('click', () => {
+  pararAuto();
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  irPara(0);
+});
+
+function agendarProximo() {
+  if (!timerAuto) return;
+  if (atual >= 20) { pararAuto(); return; }
+  irPara(atual + 1);
+  const espera = () => { if (timerAuto) timerAuto = setTimeout(agendarProximo, 1000); };
+  if (autoNarrar && 'speechSynthesis' in window) { aoTerminar = espera; } else { timerAuto = setTimeout(agendarProximo, 3200); }
+}
+btnAuto.addEventListener('click', () => {
+  if (timerAuto) {
+    pararAuto();
+  } else {
+    if (atual === 20) irPara(0);
+    btnAuto.textContent = '⏸ Pausar Automático';
+    timerAuto = setTimeout(agendarProximo, 0);
+  }
+});
+
+btnVoz.addEventListener('click', () => {
+  autoNarrar = !autoNarrar;
+  btnVoz.textContent = autoNarrar ? '🔊 Auto-Narrar: Ligado' : '🔊 Auto-Narrar: Desligado';
+  btnVoz.classList.toggle('ativo', autoNarrar);
+  if (!autoNarrar && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+});
+
+document.getElementById('btnMais').addEventListener('click', () => {
+  noteSize = Math.min(1.45, noteSize + 0.08);
+  document.documentElement.style.setProperty('--note-size', noteSize + 'rem');
+});
+document.getElementById('btnMenos').addEventListener('click', () => {
+  noteSize = Math.max(0.88, noteSize - 0.08);
+  document.documentElement.style.setProperty('--note-size', noteSize + 'rem');
+});
+
+renderizar();
+</script>
+</body>
+</html>
