@@ -25,7 +25,7 @@ body.picker-open{overflow:hidden}.work-picker{width:min(650px,calc(100vw - 32px)
 <style>
 .work-picker{max-height:calc(100dvh - 24px)}.picker-head{padding:17px 22px 15px;gap:14px}.picker-head h2{font-size:28px;line-height:1.2}.picker-head p{font-size:15px}.picker-close{width:44px;height:44px}.picker-list{flex:1 1 auto;min-height:0;padding:4px 10px}.picker-list a{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 12px;color:#20568b}.picker-work-title{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.picker-open-label{flex:none;display:inline-block;background:#20568b;color:#fff;border-radius:3px;padding:6px 10px;font-size:14px;line-height:1.4;white-space:nowrap}.picker-list a:hover{color:#123e6a;background:#edf4fa}.picker-list a:hover .picker-open-label{background:#163f69}.picker-foot{padding:5px 22px;min-height:48px}.picker-foot button{min-height:44px;padding:8px 0;font-size:15px}@media(max-width:760px){.work-picker{width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}.picker-head{padding:14px 16px 12px;gap:12px}.picker-head h2{font-size:24px;line-height:1.2;margin-bottom:6px}.picker-head p{font-size:15px;line-height:1.4}.picker-list{padding:2px 8px}.picker-list a{display:block;font-size:17px;line-height:1.4;padding:11px 9px}.picker-work-title{display:block}.picker-open-label{margin-top:7px;padding:4px 9px;font-size:14px}.picker-foot{padding:3px 17px;min-height:48px}}
 </style>
-</head>
+<script src="/leitura-lm-2026.js" defer></script></head>
 <body>
 <a class="skip" href="#acervo">Ir para o acervo</a>
 <div class="top" id="inicio">
@@ -47,7 +47,7 @@ body.picker-open{overflow:hidden}.work-picker{width:min(650px,calc(100vw - 32px)
     <div id="hero-fields"></div>
    </aside>
   </section>
-  <div class="hero-foot"><span>Economista · Estudante de teatro · Leitor de filosofia e psicanálise</span><span><strong id="work-total">24 trabalhos</strong> · Leitura e pesquisa em diálogo</span></div>
+  <div class="hero-foot"><span>Economista · Estudante de teatro · Leitor de filosofia e psicanálise</span><span><strong id="work-total">22 trabalhos</strong> · Leitura e pesquisa em diálogo</span></div>
  </div>
 </div>
 <main>
@@ -85,30 +85,311 @@ const FIELDS=[
  {id:'saude',title:'Neurociência e Saúde',color:'#91aa90',description:'Corpo, dor, movimento e cuidado: estudos e interfaces de caráter educacional.'}
 ];
 const WORKS=[
- {field:'teatro',title:'Compêndio de Dramaturgia e Pensamento Teatral',kind:'Biblioteca comentada',format:'PDF · 341 páginas',description:'Autores e obras de teatro organizados de A a Z, com fichas e comentários para acompanhar percursos de leitura e criação.',tags:['Dramaturgia','Pensamento teatral'],path:'compendio-dramaturgia-pensamento-teatral.pdf',action:'Ler o compêndio'},
- {field:'teatro',title:'Stanislávski — O trabalho do ator',kind:'Fichamento crítico',format:'HTML · 29 capítulos',description:'Os 29 capítulos organizados em sete blocos: vivência, ação, imaginação, comunicação, corpo, voz e tempo-ritmo.',tags:['Formação do ator','Stanislávski'],path:'stanislavski-o-trabalho-do-ator.html',action:'Ler edição revisada',extra:[['Arquivo original','stanislavski-o-trabalho-do-ator-original.html']]},
- {field:'teatro',title:'O trabalho do ator: diário de um aluno',kind:'Caderno de estudo',format:'HTML',description:'Leitura crítica dos textos de abertura da obra: Donnellan, Benedetti e Stanislávski diante do desafio de transmitir uma prática viva.',tags:['Prefácios','Técnica e criação'],path:'diario-de-um-aluno.html',action:'Ler o estudo'},
- {field:'teatro',title:'O Limão e o Corpo',kind:'Peça teatral',format:'HTML · Três atos',description:'Fisiologia, metabolismo, linguagem e condição humana atravessam uma peça que transforma processos corporais em personagens e conflito dramático.',tags:['Dramaturgia','Corpo e linguagem'],path:'O_LIMAO_E_O_CORPO_Edicao_30_paginas.html',action:'Ler a peça'},
- {field:'psicanalise',title:'Lacan Descomplicado',kind:'Atlas ilustrado dos seminários',format:'HTML · 223 páginas',description:'85 mapas e 4 bônus para explorar os seminários de Jacques Lacan, com índice navegável e busca por tema.',tags:['Lacan','Seminários','Atlas'],path:'lacan-descomplicado/',action:'Abrir o atlas'},
- {field:'psicanalise',title:'O Grafo do Desejo — Jacques Lacan',kind:'Estudo visual e teórico',format:'HTML · 20 passos',description:'Acompanhe a construção do grafo em 20 passos, com narração opcional e comentários sobre os símbolos e conceitos dos Seminários 5 e 6 e dos Escritos.',tags:['Lacan','Desejo','Grafo'],path:'grafo-do-desejo/',action:'Acessar estudo interativo'},
- {field:'psicanalise',title:'A Vontade e o Sujeito Dividido',kind:'Ensaio filosófico e psicanalítico',format:'HTML · Sumário clicável',description:'Da autodeterminação do Uno à ética do desejo inconsciente: um percurso filosófico até Freud e Lacan, em torno da liberdade sem soberania.',tags:['Vontade','Freud e Lacan','Filosofia'],path:'a-vontade-e-o-sujeito-dividido/',action:'Ler o ensaio'},
- {field:'psicanalise',title:'Psicanálise, Filosofia e Sociedade — Ernani Chaves',kind:'Livro · Ernani Chaves',format:'HTML · 5 partes e 20 capítulos',description:'Biopolítica, gênero e racismo em diálogo com Freud, Foucault, Lacan, Judith Butler e Frantz Fanon. Texto do livro com 258 temas clicáveis, busca, notas e ajustes de leitura.',tags:['Ernani Chaves','Psicanálise e sociedade','Filosofia'],path:'psicanalise-filosofia-sociedade-ernani-chaves.html',action:'Ler o livro'},
- {field:'psicanalise',title:'O resto, o preço, a casa, o lugar',kind:'Ensaio crítico',format:'HTML · 38 aporias',description:'Quatro cortes no mal-estar: Carneiro, Figueiredo, Costa e Rosa em confronto com Freud. Capítulos, notas e índice de conceitos com navegação clicável.',tags:['Freud','Mal-estar','Psicanálise e sociedade'],path:'mal-estar-quatro-cortes.html',action:'Ler o ensaio'},
- {field:'psicanalise',title:'Neurose, psicose, perversão',kind:'Ensaio em oito movimentos',format:'PDFs em HTML · 158 páginas',description:'Um preâmbulo às estruturas clínicas freudianas, com o ensaio completo e os oito movimentos disponíveis para leitura independente.',tags:['Freud','Estruturas clínicas'],path:'ensaio-neurose-psicose-perversao/',action:'Ler o ensaio'},
- {field:'psicanalise',title:'Pulsão: um ensaio analítico',kind:'Ensaio',format:'HTML',description:'De Freud e Lacan à neurociência afetiva, Anne Carson e à cena: corpo, linguagem, satisfação e repetição em um percurso com notas navegáveis.',tags:['Freud e Lacan','Neurociência','Teatro'],path:'pulsao-um-ensaio-analitico.html',action:'Ler o ensaio'},
- {field:'psicanalise',title:'Do Traço ao Objeto',kind:'Artigo',format:'PDF',description:'Identificação, desejo do Outro, traço unário, objeto a e angústia na constituição do sujeito.',tags:['Lacan','Identificação'],path:'Paper_Do_Traco_ao_Objeto_Antonio_Leopoldo_Meira.pdf',action:'Ler o artigo'},
- {field:'psicanalise',title:'Psicologia das Massas e Processos de Identificação',kind:'Ensaio ampliado',format:'HTML e Word',description:'Identificação, liderança e laço social: Freud em diálogo com Le Bon, McDougall, Lacan, Canetti, Girard e Adorno, incluindo as massas digitais.',tags:['Laço social','Massas digitais'],path:'psicologia-das-massas.html',action:'Ler o ensaio',extra:[['Word · versão ampliada','Psicologia_das_Massas_e_Processos_de_Identificacao_Ensaio_Ampliado_Definitivo.docx'],['Word · versão anterior','Psicologia_das_Massas_e_Processos_de_Identificacao.docx']]},
- {field:'psicanalise',title:'As 4+1 Condições da Análise — Antonio Quinet',kind:'Percurso de leitura',format:'HTML',description:'Entrevistas preliminares, divã, tempo, pagamento e o ato psicanalítico: um percurso da ética do ato ao fim de análise.',tags:['Quinet','Clínica e ética'],path:'quinet-4mais1-condicoes.html',action:'Explorar a leitura'},
- {field:'psicanalise',title:'Topografia do Psiquismo',kind:'Interface de estudo',format:'HTML',description:'Uma experiência visual para organizar relações entre instâncias, registros e conceitos psicanalíticos.',tags:['Psiquismo','Mapas conceituais'],path:'Topografia_do_Psiquismo.html',action:'Explorar a interface'},
- {field:'psicanalise',title:'Psicanálise Explicada — Freud e Lacan para Todos',kind:'Projeto editorial',format:'HTML e Word · Partes I e II',description:'Uma coleção de ensino por conceitos. A Parte I apresenta a filosofia da obra; a Parte II desenvolve o método e a passagem da experiência ao conceito.',tags:['Freud e Lacan','Ensino por conceitos'],path:'psicanalise-explicada-parte-i.html',action:'Ler a Parte I',extra:[['Parte II · O Método','psicanalise-explicada-parte-ii.html'],['O Método · Word','02_Parte_II_O_Metodo.docx']]},
- {field:'filosofia',title:'Filosofar para Viver',kind:'Ensaio',format:'HTML',description:'Pensamento, liberdade e sentido da existência: ética, autoconhecimento, política e arte de viver em diálogo com filósofos clássicos e contemporâneos.',tags:['Ética','Liberdade'],path:'filosofar-para-viver.html',action:'Ler o ensaio'},
- {field:'filosofia',title:'Judith Butler — Os sentidos do sujeito',kind:'Ensaios interdisciplinares',format:'PDF',description:'Formação do sujeito, linguagem, corpo, alteridade e reconhecimento em uma série de ensaios.',tags:['Butler','Reconhecimento'],path:'Butler_OsSentidosdoSujeito_FINAL.pdf',action:'Ler os ensaios'},
- {field:'literatura',title:'Anne Carson — Eros, o doce-amargo',kind:'Fichamento crítico e interpretativo',format:'HTML e Word · Cinco volumes',description:'Percurso de leitura de Eros, o doce-amargo, com fichamento dos cinco volumes e caderno crítico ampliado. Literatura, pensamento clássico e desejo em diálogo.',tags:['Anne Carson','Filosofia','Desejo'],path:'Anne_Carson_Cinco_Volumes_Desenvolvimento_Completo_v1.2.html',action:'Ler os volumes',extra:[['Baixar Word','Anne_Carson_Cinco_Volumes_Desenvolvimento_Completo_v1.2.docx']]},
- {field:'literatura',title:'Entre Silêncios e Retornos',kind:'Narrativa',format:'HTML',description:'Cuidado, distância, pertencimento e continuidade: uma narrativa que cruza memória, vínculo e a experiência do tempo.',tags:['Escrita literária','Memória'],path:'Entre_Silencios_e_Retornos_Versao_Definitiva_3_0.html',action:'Ler a narrativa'},
-
- {field:'saude',title:'Medicina 3.0 e a Coluna Vertebral',kind:'Ensaio transdisciplinar',format:'HTML',description:'Anatomia da coluna, neurociência da dor, biomecânica e reabilitação, em diálogo com a medicina, o movimento e a filosofia.',tags:['Neurociência da dor','Movimento'],path:'medicina-3-0-coluna-vertebral.html',action:'Ler o ensaio'},
-
- {field:'saude',title:'Tabela Alimentar Renal',kind:'Tabela de consulta educacional',format:'HTML',description:'Alimentos e porções de referência.',tags:['Nutrição'],path:'tabela-alimentar-renal.html',action:'Consultar a tabela'},
+ {
+  "field": "teatro",
+  "title": "Compêndio de Dramaturgia e Pensamento Teatral",
+  "kind": "Biblioteca comentada",
+  "format": "HTML · 341 páginas",
+  "description": "Autores e obras de teatro organizados de A a Z, com fichas e comentários para acompanhar percursos de leitura e criação.",
+  "tags": [
+   "Dramaturgia",
+   "Pensamento teatral"
+  ],
+  "path": "compendio-dramaturgia.html",
+  "action": "Ler o compêndio"
+ },
+ {
+  "field": "teatro",
+  "title": "Stanislávski — O trabalho do ator",
+  "kind": "Fichamento crítico",
+  "format": "HTML · 29 capítulos",
+  "description": "Os 29 capítulos organizados em sete blocos: vivência, ação, imaginação, comunicação, corpo, voz e tempo-ritmo.",
+  "tags": [
+   "Formação do ator",
+   "Stanislávski"
+  ],
+  "path": "stanislavski-o-trabalho-do-ator.html",
+  "action": "Ler edição revisada",
+  "extra": [
+   [
+    "Arquivo original",
+    "stanislavski-o-trabalho-do-ator-original.html"
+   ]
+  ]
+ },
+ {
+  "field": "teatro",
+  "title": "O trabalho do ator: diário de um aluno",
+  "kind": "Caderno de estudo",
+  "format": "HTML",
+  "description": "Leitura crítica dos textos de abertura da obra: Donnellan, Benedetti e Stanislávski diante do desafio de transmitir uma prática viva.",
+  "tags": [
+   "Prefácios",
+   "Técnica e criação"
+  ],
+  "path": "diario-de-um-aluno.html",
+  "action": "Ler o estudo"
+ },
+ {
+  "field": "teatro",
+  "title": "O Limão e o Corpo",
+  "kind": "Peça teatral",
+  "format": "HTML · Três atos",
+  "description": "Fisiologia, metabolismo, linguagem e condição humana atravessam uma peça que transforma processos corporais em personagens e conflito dramático.",
+  "tags": [
+   "Dramaturgia",
+   "Corpo e linguagem"
+  ],
+  "path": "O_LIMAO_E_O_CORPO_Edicao_30_paginas.html",
+  "action": "Ler a peça"
+ },
+ {
+  "field": "psicanalise",
+  "title": "Lacan Descomplicado",
+  "kind": "Atlas ilustrado dos seminários",
+  "format": "HTML · 223 páginas",
+  "description": "85 mapas e 4 bônus para explorar os seminários de Jacques Lacan, com índice navegável e busca por tema.",
+  "tags": [
+   "Lacan",
+   "Seminários",
+   "Atlas"
+  ],
+  "path": "lacan-descomplicado/",
+  "action": "Abrir o atlas"
+ },
+ {
+  "field": "psicanalise",
+  "title": "O Grafo do Desejo — Jacques Lacan",
+  "kind": "Estudo visual e teórico",
+  "format": "HTML · 20 passos",
+  "description": "Acompanhe a construção do grafo em 20 passos, com narração opcional e comentários sobre os símbolos e conceitos dos Seminários 5 e 6 e dos Escritos.",
+  "tags": [
+   "Lacan",
+   "Desejo",
+   "Grafo"
+  ],
+  "path": "grafo-do-desejo/",
+  "action": "Acessar estudo interativo"
+ },
+ {
+  "field": "psicanalise",
+  "title": "A Vontade e o Sujeito Dividido",
+  "kind": "Ensaio filosófico e psicanalítico",
+  "format": "HTML · Sumário clicável",
+  "description": "Da autodeterminação do Uno à ética do desejo inconsciente: um percurso filosófico até Freud e Lacan, em torno da liberdade sem soberania.",
+  "tags": [
+   "Vontade",
+   "Freud e Lacan",
+   "Filosofia"
+  ],
+  "path": "a-vontade-e-o-sujeito-dividido/",
+  "action": "Ler o ensaio"
+ },
+ {
+  "field": "psicanalise",
+  "title": "Psicanálise, Filosofia e Sociedade — Ernani Chaves",
+  "kind": "Livro · Ernani Chaves",
+  "format": "HTML · 5 partes e 20 capítulos",
+  "description": "Biopolítica, gênero e racismo em diálogo com Freud, Foucault, Lacan, Judith Butler e Frantz Fanon. Texto do livro com 258 temas clicáveis, busca, notas e ajustes de leitura.",
+  "tags": [
+   "Ernani Chaves",
+   "Psicanálise e sociedade",
+   "Filosofia"
+  ],
+  "path": "psicanalise-filosofia-sociedade-ernani-chaves.html",
+  "action": "Ler o livro"
+ },
+ {
+  "field": "psicanalise",
+  "title": "O resto, o preço, a casa, o lugar",
+  "kind": "Ensaio crítico",
+  "format": "HTML · 38 aporias",
+  "description": "Quatro cortes no mal-estar: Carneiro, Figueiredo, Costa e Rosa em confronto com Freud. Capítulos, notas e índice de conceitos com navegação clicável.",
+  "tags": [
+   "Freud",
+   "Mal-estar",
+   "Psicanálise e sociedade"
+  ],
+  "path": "mal-estar-quatro-cortes.html",
+  "action": "Ler o ensaio"
+ },
+ {
+  "field": "psicanalise",
+  "title": "Neurose, psicose, perversão",
+  "kind": "Ensaio em oito movimentos",
+  "format": "HTML · 158 páginas",
+  "description": "Um preâmbulo às estruturas clínicas freudianas, com o ensaio completo e os oito movimentos disponíveis para leitura independente.",
+  "tags": [
+   "Freud",
+   "Estruturas clínicas"
+  ],
+  "path": "ensaio-neurose-psicose-perversao/index.html",
+  "action": "Ler o ensaio"
+ },
+ {
+  "field": "psicanalise",
+  "title": "Pulsão: um ensaio analítico",
+  "kind": "Ensaio",
+  "format": "HTML",
+  "description": "De Freud e Lacan à neurociência afetiva, Anne Carson e à cena: corpo, linguagem, satisfação e repetição em um percurso com notas navegáveis.",
+  "tags": [
+   "Freud e Lacan",
+   "Neurociência",
+   "Teatro"
+  ],
+  "path": "pulsao-um-ensaio-analitico.html",
+  "action": "Ler o ensaio"
+ },
+ {
+  "field": "psicanalise",
+  "title": "Do Traço ao Objeto",
+  "kind": "Artigo",
+  "format": "HTML · 16 páginas",
+  "description": "Identificação, desejo do Outro, traço unário, objeto a e angústia na constituição do sujeito.",
+  "tags": [
+   "Lacan",
+   "Identificação"
+  ],
+  "path": "do-traco-ao-objeto.html",
+  "action": "Ler o artigo"
+ },
+ {
+  "field": "psicanalise",
+  "title": "Psicologia das Massas e Processos de Identificação",
+  "kind": "Ensaio ampliado",
+  "format": "HTML",
+  "description": "Identificação, liderança e laço social: Freud em diálogo com Le Bon, McDougall, Lacan, Canetti, Girard e Adorno, incluindo as massas digitais.",
+  "tags": [
+   "Laço social",
+   "Massas digitais"
+  ],
+  "path": "psicologia-das-massas.html",
+  "action": "Ler o ensaio"
+ },
+ {
+  "field": "psicanalise",
+  "title": "As 4+1 Condições da Análise — Antonio Quinet",
+  "kind": "Percurso de leitura",
+  "format": "HTML",
+  "description": "Entrevistas preliminares, divã, tempo, pagamento e o ato psicanalítico: um percurso da ética do ato ao fim de análise.",
+  "tags": [
+   "Quinet",
+   "Clínica e ética"
+  ],
+  "path": "quinet-4mais1-condicoes.html",
+  "action": "Explorar a leitura"
+ },
+ {
+  "field": "psicanalise",
+  "title": "Topografia do Psiquismo",
+  "kind": "Interface de estudo",
+  "format": "HTML",
+  "description": "Uma experiência visual para organizar relações entre instâncias, registros e conceitos psicanalíticos.",
+  "tags": [
+   "Psiquismo",
+   "Mapas conceituais"
+  ],
+  "path": "Topografia_do_Psiquismo.html",
+  "action": "Explorar a interface"
+ },
+ {
+  "field": "psicanalise",
+  "title": "Psicanálise Explicada — Freud e Lacan para Todos",
+  "kind": "Projeto editorial",
+  "format": "HTML · Partes I e II",
+  "description": "Uma coleção de ensino por conceitos. A Parte I apresenta a filosofia da obra; a Parte II desenvolve o método e a passagem da experiência ao conceito.",
+  "tags": [
+   "Freud e Lacan",
+   "Ensino por conceitos"
+  ],
+  "path": "psicanalise-explicada-parte-i.html",
+  "action": "Ler a Parte I",
+  "extra": [
+   [
+    "Parte II · O Método",
+    "psicanalise-explicada-parte-ii.html"
+   ]
+  ]
+ },
+ {
+  "field": "filosofia",
+  "title": "Filosofar para Viver",
+  "kind": "Ensaio",
+  "format": "HTML",
+  "description": "Pensamento, liberdade e sentido da existência: ética, autoconhecimento, política e arte de viver em diálogo com filósofos clássicos e contemporâneos.",
+  "tags": [
+   "Ética",
+   "Liberdade"
+  ],
+  "path": "filosofar-para-viver.html",
+  "action": "Ler o ensaio"
+ },
+ {
+  "field": "filosofia",
+  "title": "Judith Butler — Os sentidos do sujeito",
+  "kind": "Ensaios interdisciplinares",
+  "format": "HTML · 83 páginas",
+  "description": "Formação do sujeito, linguagem, corpo, alteridade e reconhecimento em uma série de ensaios.",
+  "tags": [
+   "Butler",
+   "Reconhecimento"
+  ],
+  "path": "butler-sentidos-do-sujeito.html",
+  "action": "Ler os ensaios"
+ },
+ {
+  "field": "literatura",
+  "title": "Anne Carson — Eros, o doce-amargo",
+  "kind": "Fichamento crítico e interpretativo",
+  "format": "HTML · Cinco volumes",
+  "description": "Percurso de leitura de Eros, o doce-amargo, com fichamento dos cinco volumes e caderno crítico ampliado. Literatura, pensamento clássico e desejo em diálogo.",
+  "tags": [
+   "Anne Carson",
+   "Filosofia",
+   "Desejo"
+  ],
+  "path": "Anne_Carson_Cinco_Volumes_Desenvolvimento_Completo_v1.2.html",
+  "action": "Ler os volumes"
+ },
+ {
+  "field": "literatura",
+  "title": "Entre Silêncios e Retornos",
+  "kind": "Narrativa",
+  "format": "HTML",
+  "description": "Cuidado, distância, pertencimento e continuidade: uma narrativa que cruza memória, vínculo e a experiência do tempo.",
+  "tags": [
+   "Escrita literária",
+   "Memória"
+  ],
+  "path": "Entre_Silencios_e_Retornos_Versao_Definitiva_3_0.html",
+  "action": "Ler a narrativa"
+ },
+ {
+  "field": "saude",
+  "title": "Medicina 3.0 e a Coluna Vertebral",
+  "kind": "Ensaio transdisciplinar",
+  "format": "HTML",
+  "description": "Anatomia da coluna, neurociência da dor, biomecânica e reabilitação, em diálogo com a medicina, o movimento e a filosofia.",
+  "tags": [
+   "Neurociência da dor",
+   "Movimento"
+  ],
+  "path": "medicina-3-0-coluna-vertebral.html",
+  "action": "Ler o ensaio"
+ },
+ {
+  "field": "saude",
+  "title": "Tabela Alimentar Renal",
+  "kind": "Tabela de consulta educacional",
+  "format": "HTML · Consulta por alimento",
+  "description": "Alimentos e porções de referência, com potássio, fósforo, carboidratos e carga glicêmica.",
+  "tags": [
+   "Nutrição",
+   "Saúde metabólica"
+  ],
+  "path": "tabela-alimentar-renal.html",
+  "action": "Consultar a tabela"
+ }
 ];
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
