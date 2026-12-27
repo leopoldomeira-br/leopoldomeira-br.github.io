@@ -107,7 +107,7 @@ const WORKS=[
 
  {field:'saude',title:'Medicina 3.0 e a Coluna Vertebral',kind:'Ensaio transdisciplinar',format:'HTML',description:'Anatomia da coluna, neurociência da dor, biomecânica e reabilitação, em diálogo com a medicina, o movimento e a filosofia.',tags:['Neurociência da dor','Movimento'],path:'medicina-3-0-coluna-vertebral.html',action:'Ler o ensaio'},
 
- {field:'saude',title:'Tabela Alimentar Renal',kind:'Tabela de consulta educacional',format:'HTML · Quinta revisão',description:'Alimentos e porções de referência, com informações sobre potássio, fósforo, carboidratos e carga glicêmica.',tags:['Nutrição','Saúde metabólica'],path:'tabela-alimentar-renal.html',action:'Consultar a tabela'}
+ {field:'saude',title:'Tabela Alimentar Renal',kind:'Tabela de consulta educacional',format:'HTML',description:'Alimentos e porções de referência.',tags:['Nutrição'],path:'tabela-alimentar-renal.html',action:'Consultar a tabela'},
 ];
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
