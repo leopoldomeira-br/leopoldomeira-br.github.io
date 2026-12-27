@@ -408,6 +408,20 @@
   @media(max-width:640px){.ens table{font-size:.74em;table-layout:fixed} .ens th,.ens td{padding:5px 4px;overflow-wrap:anywhere;hyphens:auto;line-height:1.4}}
   @media print{#aprofundamento,.ens h1{page-break-before:always}}
 </style>
+<style>
+#topo, #topo * { -webkit-user-select:none; user-select:none }
+#topo :is(input,textarea,[contenteditable="true"]) { -webkit-user-select:text; user-select:text }
+#topo :is(svg,img,figure) { -webkit-touch-callout:none; -webkit-user-drag:none }
+#direitos {margin:2rem auto 1rem; max-width:65ch; text-align:center; font-size:1rem; line-height:1.5; color:var(--tinta)}
+#direitos a {color:var(--bordo);overflow-wrap:anywhere}
+#aviso-leitura {position:fixed; bottom:1rem;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;box-sizing:border-box;z-index:10000;background:#4a0a12;color:white;border-radius:.6rem;padding:.8rem 1.2rem;pointer-events:none;text-align:center;font:1rem/1.4 system-ui}
+#aviso-leitura:empty,#referencia-impressa {display:none}
+@media print {
+  html,body {background:white!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important}
+  body > :not(#referencia-impressa) {display:none!important}
+  #referencia-impressa {display:block!important;color:black;font:14pt/1.55 Georgia,serif}
+}
+</style>
 </head>
 <body>
 
@@ -762,7 +776,11 @@
     </footer>
   </section>
 
-  <p style="text-align:center"><a href="https://leopoldomeira.com.br/grafo-do-desejo/">Versão de referência · leopoldomeira.com.br/grafo-do-desejo/</a></p>
+  <footer id="direitos">
+    <strong>© 2026 Antonio Leopoldo Meira. Todos os direitos reservados.</strong><br>
+    Solicite autorização para reproduzir, adaptar ou redistribuir esta obra, ressalvados os usos permitidos pela legislação.<br>
+    <a href="https://leopoldomeira.com.br/grafo-do-desejo/">Versão de referência · leopoldomeira.com.br/grafo-do-desejo/</a>
+  </footer>
 
 </div>
 
@@ -1002,6 +1020,34 @@ document.getElementById('btnMenos').addEventListener('click', () => {
 });
 
 renderizar();
+</script>
+<div role="status" id="aviso-leitura"></div>
+<div id="referencia-impressa"><strong>O Grafo do Desejo — Jacques Lacan</strong><p>© 2026 Antonio Leopoldo Meira</p><p>Estudo interativo para leitura no site. Consulte a versão de referência em<br>https://leopoldomeira.com.br/grafo-do-desejo/</p></div>
+<script>
+(() => {
+  const obra = document.getElementById('topo');
+  const aviso = document.getElementById('aviso-leitura');
+  let prazo;
+  function restringir(evento) {
+    if (evento.target instanceof Element && evento.target.closest('input,textarea,[contenteditable="true"]')) return;
+    evento.preventDefault();
+    aviso.textContent = 'Obra para leitura no site. Para compartilhar, envie o endereço da página.';
+    clearTimeout(prazo);
+    prazo = setTimeout(() => { aviso.textContent = ''; }, 3500);
+  }
+  document.addEventListener('copy', restringir);
+  document.addEventListener('cut', restringir);
+  for (const tipo of ['contextmenu','dragstart','selectstart']) {
+    obra.addEventListener(tipo, evento => {
+      if (evento.target.closest('a,button') && tipo !== 'selectstart') return;
+      restringir(evento);
+    });
+  }
+  window.addEventListener('keydown', evento => {
+    if (!(evento.ctrlKey || evento.metaKey) || evento.altKey || evento.shiftKey || evento.isComposing) return;
+    if (['c','x','s','p','a'].includes(evento.key.toLowerCase())) restringir(evento);
+  });
+})();
 </script>
 </body>
 </html>
